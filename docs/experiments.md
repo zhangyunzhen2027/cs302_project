@@ -26,6 +26,8 @@ Earlier variants use their recorded visibility policies. [Single-candidate repor
 
 ### Matched-threshold variants
 
+On this split, CoTracker3 scored 63.536 AJ at the earlier project cutoff of 0.60 and 64.801 AJ at the calibrated cutoff of 0.75. The main comparison evaluates recovery against the latter baseline under the same visibility cutoff. [Threshold comparison data](../data/plot-data/aj-ablation.csv)
+
 | Method | AJ ↑ | δ avg ↑ | OA ↑ | Reappearance δ avg ↑ |
 | --- | ---: | ---: | ---: | ---: |
 | Previous selective recovery, threshold 0.75 | 64.787 | 77.814 | 89.451 | 59.762 |

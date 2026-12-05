@@ -67,8 +67,8 @@ def style_axis(axis):
 
 
 def pipeline(output):
-    fig, ax = plt.subplots(figsize=(13, 3.2))
-    ax.set(xlim=(0, 13), ylim=(0, 3.15))
+    fig, ax = plt.subplots(figsize=(13, 2.75))
+    ax.set(xlim=(0, 13), ylim=(.47, 3.15))
     ax.axis("off")
     ax.text(.12, 2.96, "Recovering a lost point", fontsize=25, weight="bold", color=NAVY)
     ax.text(.12, 2.59, "Offline recovery with frozen CoTracker3, SAM 2.1 and DINOv2", color=GRAY, fontsize=12)
@@ -89,7 +89,6 @@ def pipeline(output):
         if i < len(steps) - 1:
             ax.annotate("", (x + 2.51, 1.44), (x + 2.31, 1.44),
                         arrowprops={"arrowstyle": "->", "color": GRAY, "lw": 1.6})
-    ax.text(.12, .23, "The final output visibility threshold is 0.75.", color=GRAY, fontsize=10)
     save(fig, output, "algorithm")
 
 
@@ -123,7 +122,7 @@ def metric_curve(report, method, prefix):
 def tolerance_curves(report, output, csv_dir):
     base = "cotracker3_threshold_075"
     final = "sam_dino_verified"
-    labels = {base: "CoTracker3 at 0.75", final: "Verified recovery"}
+    labels = {base: "CoTracker3", final: "CoTracker3 + recovery"}
     fig, axes = plt.subplots(2, 2, figsize=(12, 7.5), layout="constrained",
                              gridspec_kw={"height_ratios": [2.2, 1]})
     fig.suptitle("Performance across pixel tolerances", fontsize=23, weight="bold", x=.03, ha="left")

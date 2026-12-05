@@ -4,7 +4,7 @@
 
 Given a video and a query pixel, our offline tracker recovers its position after gaps in a CoTracker3 trajectory. SAM 2.1 restricts DINOv2's candidate search. CoTracker3 tracks each candidate backward to verify its identity, then uses agreement on later frames to decide whether to mark a recovered point visible.
 
-**64.840 AJ** on the 20-video evaluation split, up **1.304 points** over CoTracker3 at its original threshold and **0.039 points** over CoTracker3 at the matched 0.75 threshold.
+**64.840 AJ** with recovery and **64.801 AJ** with CoTracker3 alone on the same 20 videos, using the same visibility cutoff.
 
 [Results and presentation figures](#results-and-presentation-figures) · [CPU replay](#quick-cpu-replay) · [GPU reproduction](#full-gpu-reproduction-from-video) · [Training and calibration](#training-and-calibration) · [Data and attribution](data/README.md)
 
@@ -14,15 +14,14 @@ Given a video and a query pixel, our offline tracker recovers its position after
 
 ### Final comparison
 
-All rows use the same 20 RoboTrack-Bench videos. AJ measures position and visibility together. δ avg averages position accuracy at 1, 2, 4, 8 and 16 pixels after scaling the frame to 256 × 256. OA measures visibility classification accuracy. The reappearance column averages position accuracy on the first visible frame following an annotated occlusion.
+Both rows use the same 20 RoboTrack-Bench videos and the same visibility cutoff. AJ measures position and visibility together. δ avg averages position accuracy at 1, 2, 4, 8 and 16 pixels after scaling the frame to 256 × 256. OA measures visibility classification accuracy. The reappearance column averages position accuracy on the first visible frame following an annotated occlusion.
 
 | Method | AJ ↑ | δ avg ↑ | OA ↑ | Reappearance δ avg ↑ |
 | --- | ---: | ---: | ---: | ---: |
-| CoTracker3, original threshold 0.60 | 63.536 | 77.737 | 89.011 | 59.286 |
-| CoTracker3, threshold 0.75 | 64.801 | 77.737 | 89.476 | 59.286 |
-| **Final verified recovery, threshold 0.75** | **64.840** | 77.754 | 89.511 | 59.762 |
+| CoTracker3 | 64.801 | 77.737 | 89.476 | 59.286 |
+| **CoTracker3 + verified recovery** | **64.840** | 77.754 | 89.511 | 59.762 |
 
-With the threshold fixed at 0.75, recovery adds **0.039 AJ points** and **0.476 reappearance δ avg points**. Four videos improve in AJ, 13 tie and three decline. The threshold change accounts for most of the total AJ gain. [Per-video results](results/verified-recovery-check.json) · [Recovery ablations](docs/experiments.md#recovery-ablations)
+Recovery adds **0.039 AJ points** and **0.476 reappearance δ avg points**. Four videos improve in AJ, 13 tie and three decline. [Per-video results](results/verified-recovery-check.json) · [Recovery ablations](docs/experiments.md#recovery-ablations)
 
 ### Metric curves
 
@@ -49,7 +48,7 @@ Regenerate the figures and CSVs with `python scripts/make_figures.py`. Earlier P
 
 ## Algorithm
 
-1. **Find a lost interval.** CoTracker3 predicts coordinates and confidence from the original query. At least three consecutive frames under 0.60 trigger the candidate search. The scored baseline visibility threshold is 0.75.
+1. **Find a lost interval.** CoTracker3 predicts coordinates and confidence from the original query. At least three consecutive frames under 0.60 trigger the candidate search.
 2. **Propose within SAM regions.** Prompt SAM 2.1 with the original query. Match intermediate and final DINOv2 features against the query and up to two confident pre-gap positions. Select up to four separated space-time peaks, with one full-image option available when masks drift or are missing.
 3. **Verify backward and retrack forward.** Reverse CoTracker3 predictions check each candidate against trusted references. A finite-difference update uses two nearby probes to refine the candidate when its reverse check improves. CoTracker3 then propagates the selected point forward. The final variant also uses up to 16 frames from the verified backward path.
 4. **Accept a recovery.** A candidate with nearby SAM support, sufficient confidence and low reverse cost needs at least two confirmations within the next 32 frames. On a confirmation frame, the high-confidence original track and recovered track must agree within two normalized pixels. The accepted proposal supplies coordinates and visibility for a previously missing frame.
@@ -161,7 +160,7 @@ python cs302_verified_recovery.py score --input "$RUN/baseline" \
 
 ## Training and calibration
 
-The final pipeline uses frozen pretrained models. Its fitting step is a small grid search over the reverse-check cost, number of confirmations and confirmation horizon on the 13 pilot videos. The resulting settings are fixed for the 20-video evaluation. This was the comparison split used throughout the iterative project. The 0.75 threshold came from the earlier eight-video simulation validation. [Calibration grid](results/verified-recovery-calibration.json) · [Simulation validation](results/simulation-validation.json)
+The final pipeline uses frozen pretrained models. Its fitting step is a small grid search over the reverse-check cost, number of confirmations and confirmation horizon on the 13 pilot videos. The resulting settings are fixed for the 20-video evaluation. This was the comparison split used throughout the iterative project. Both methods in the final comparison use a visibility cutoff of 0.75, selected on the earlier eight-video simulation validation. [Calibration grid](results/verified-recovery-calibration.json) · [Simulation validation](results/simulation-validation.json)
 
 The earlier trainable comparisons fit only a position fusion head, a visibility head, a temporal gate or a DINOv2 feature adapter. The [experiment appendix](docs/experiments.md) gives the RoboTrack-15M subset command, training commands and baseline evaluation instructions.
 
