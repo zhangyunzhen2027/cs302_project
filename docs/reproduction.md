@@ -1,6 +1,6 @@
 # Reproduction
 
-The [CPU replay](../README.md#quick-cpu-replay) checks the reported scores using the included predictions. The GPU steps here regenerate the predictions and image evidence from the original videos.
+The GPU steps generate tracker predictions and image evidence from the original videos. The [saved-prediction replay](#replay-from-saved-predictions) checks the published scores using the files included in the repository.
 
 ## Environment setup
 
@@ -126,3 +126,13 @@ python cs302_pips.py --repo vendor/pips --checkpoint models/pips/model-000200000
 python -m scripts.score_pips --input data/replay/baseline --predictions "$RUN/pips" \
   --clips data/splits/recovery-check-clips.txt --out "$RUN/pips.json"
 ```
+
+## Replay from saved predictions
+
+Use the CPU PyTorch installation under [environment setup](#environment-setup). The repository includes predictions, image evidence and annotations for the 13 pilot and 20 evaluation clips.
+
+```bash
+bash scripts/replay.sh
+```
+
+The final scores are in `runs/replay/appearance-consensus-check.json`. The PIPs scores are in `runs/replay/pips.json`.

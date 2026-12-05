@@ -81,7 +81,7 @@ The fixed fusion uses 15% of the DINOv2 position. The learned fusion predicts a 
 
 ### Prepare synthetic tracks and train
 
-Install the [environment and model dependencies](../README.md#environment-setup) first. Run these commands from the repository root. The seeded subset retains up to 48 points per clip and gives preference to points that return after an occlusion.
+Install the [environment and model dependencies](reproduction.md#environment-setup) first. Run these commands from the repository root. The seeded subset retains up to 48 points per clip and gives preference to points that return after an occlusion.
 
 ```bash
 SIM=runs/simulation

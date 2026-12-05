@@ -32,26 +32,8 @@ The final method gains 5.708 AJ points over CoTracker3 and 2.038 over RoboTracke
 
 [Per-video results](results/appearance-consensus-check.json) · [Confidence comparison](figures/confidence-evidence.png) · [Metric curves](figures/tolerance-curves.png) · [Experiment details](docs/experiments.md)
 
-## Quick CPU replay
+## GPU replay
 
-The repository includes predictions, image scores and annotations for all 33 clips. The CPU replay uses these files to recalculate the pilot settings and evaluation table.
+Use Linux, Python 3.12 and an NVIDIA GPU. Follow the [environment setup](docs/reproduction.md#environment-setup) and [GPU commands](docs/reproduction.md#full-gpu-reproduction-from-video) to run the trackers, extract DINOv2 and SAM evidence, and evaluate the consensus. RoboTracker-Warp uses a separate environment.
 
-### Environment setup
-
-Use Python 3.12 on Linux. Run from the repository root.
-
-```bash
-python3.12 -m venv .venv
-source .venv/bin/activate
-python -m pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cpu
-python -m pip install -r requirements.txt
-mkdir -p vendor
-git clone https://github.com/allenai/robotrack.git vendor/robotrack
-git -C vendor/robotrack checkout a731bd9f1fe4fe742929cf14c7b58300c19899c3
-python -m pip install -e vendor/robotrack
-bash scripts/replay.sh
-```
-
-The final scores are written to `runs/replay/appearance-consensus-check.json`. PIPs scores are in `runs/replay/pips.json`.
-
-[Reproduce from video](docs/reproduction.md) · [Data and attribution](data/README.md)
+The main GPU report is `runs/consensus/appearance-check.json`. [Replay from saved predictions](docs/reproduction.md#replay-from-saved-predictions) · [Data and attribution](data/README.md)
