@@ -1,6 +1,10 @@
 # Experiment appendix
 
-Recovery ablations use the same 20 videos as the [main comparison](../README.md#final-comparison). The earlier public-video comparisons use 265 RoboTrack-Bench clips and the same official metric definitions.
+The earlier recovery experiments use the same 20 videos as the [main comparison](../README.md#final-comparison). The public-video comparisons further below use 265 RoboTrack-Bench clips and the same official metric definitions.
+
+## Main consensus evaluation protocol
+
+The main method uses the original RoboTrack visibility decision at 0.60 for the single trackers and the pooled confidence. Its radius and model priors were selected by comparing nine spatial configurations on the 13 pilot videos. The temporal switch penalty was also tried on the pilot and the best pilot result came from the spatial rule. The 20-video comparison uses the selected spatial rule. The prior 265-video experiments below motivated which model set to test. [Pilot grid](../results/consensus-calibration.json) · [Per-video scores](../results/consensus-check.json)
 
 ## Recovery ablations
 
@@ -26,7 +30,7 @@ Earlier variants use their recorded visibility policies. [Single-candidate repor
 
 ### Earlier recovery-only comparison
 
-On this split, CoTracker3 scored 63.536 AJ at the earlier project cutoff of 0.60 and 64.801 AJ at the calibrated cutoff of 0.75. The main comparison uses the original RoboTrack evaluator cutoff for CoTracker3, PIPs and both CoTracker3 passes in the combined method. The earlier recovery-only experiments below used the calibrated cutoff selected on the eight-video simulation validation split. Candidate search triggers after at least three consecutive frames below 0.60. PIPs uses the evaluator default and is rescored from its cached predictions with the same query points and annotation arrays as the recovery run. [Threshold comparison data](../data/plot-data/aj-ablation.csv)
+On this split, CoTracker3 scored 63.536 AJ at the earlier project cutoff of 0.60 and 64.801 AJ at the calibrated cutoff of 0.75. The recovery-and-position-refinement comparison uses the original RoboTrack evaluator rule for both CoTracker3 passes. The earlier recovery-only experiments below used the calibrated cutoff selected on the eight-video simulation validation split. Candidate search triggers after at least three consecutive frames below 0.60. PIPs uses the evaluator default and is rescored from its cached predictions with the same query points and annotation arrays as the recovery run. [Threshold comparison data](../data/plot-data/aj-ablation.csv)
 
 | Method | AJ ↑ | δ avg ↑ | OA ↑ | Reappearance δ avg ↑ |
 | --- | ---: | ---: | ---: | ---: |
@@ -45,7 +49,7 @@ In this earlier comparison, later-frame confirmation adds 0.093 AJ points relati
 | Position refinement only | 64.029 |
 | Recovery and position refinement | **64.063** |
 
-The position weights and four-pixel agreement radius come from the pilot experiments. Candidate acceptance retains its previously calibrated evidence checks. The main comparison uses the same visibility rule for the original CoTracker3 output in both rows. [Reproducible per-video scores](../results/refined-recovery-check.json)
+The position weights and four-pixel agreement radius come from the pilot experiments. Candidate acceptance retains its previously calibrated evidence checks. The recovery-and-position-refinement comparison uses the same visibility rule for the original CoTracker3 output in both rows. [Reproducible per-video scores](../results/refined-recovery-check.json)
 
 ## Baselines and learned position fusion
 
@@ -112,9 +116,86 @@ python cs302_robotrack.py score --cache "$PUBLIC/rematch" --head "$SIM/fusion.pt
   --second-base "$PUBLIC/pred_cotracker3_offline" --data-root "$DATA" --out "$PUBLIC/comparison.json"
 ```
 
+## Prior SAM and DINOv2 recovery pipeline
+
+![Recovery and position refinement workflow](../figures/algorithm.png)
+
+### Recovery and position refinement
+
+1. **Find a lost interval.** CoTracker3 predicts coordinates and confidence from the original query. A run of low-confidence frames triggers the candidate search.
+2. **Propose within SAM regions.** Prompt SAM 2.1 with the original query. Match intermediate and final DINOv2 features against the query and up to two confident pre-gap positions. Select up to four separated space-time peaks, with one full-image option available when masks drift or are missing.
+3. **Verify backward and retrack forward.** Reverse CoTracker3 predictions check each candidate against trusted references. A finite-difference update uses two nearby probes to refine the candidate when its reverse check improves. CoTracker3 then propagates the selected point forward. The final variant also uses up to 16 frames from the verified backward path.
+4. **Accept a recovery.** A candidate with nearby SAM support, sufficient confidence and low reverse cost needs at least two confirmations within the next 32 frames. On a confirmation frame, the high-confidence original track and recovered track must agree within two normalized pixels. The accepted proposal supplies coordinates and visibility for a previously missing frame.
+5. **Refine visible positions.** Run the offline CoTracker3 checkpoint on the same query. When both trajectories see the point and agree within four normalized pixels, use 60% of the original position and 40% of the offline position.
+
+All model checkpoints stay frozen. The code is organized into [candidate generation](../cs302_multi_recovery.py), [recovery verification](../cs302_verified_recovery.py), and [position refinement](../cs302_refined_recovery.py).
+
+![Candidate search coverage](../figures/candidate-diagnostics.png)
+
+### Reproduce the earlier recovery pipeline from video
+
+The default download retrieves only the 13 pilot and 20 evaluation clips from the pinned RoboTrack-Bench revision. Add `--public` to fetch the larger public-video split used in the appendix.
+
+```bash
+python scripts/download_benchmark.py
+git clone https://github.com/facebookresearch/co-tracker.git vendor/co-tracker
+git -C vendor/co-tracker checkout 26573edde8e6da9104b931cee39db6af8bf81a06
+git clone https://github.com/facebookresearch/sam2.git vendor/sam2
+git -C vendor/sam2 checkout 2b90b9f5ceec907a1c18123530e92e794ad901a4
+
+hf download facebook/dinov2-small config.json model.safetensors \
+  --revision ed25f3a31f01632728cabb09d1542f84ab7b0056 --local-dir models/dinov2-small
+hf download facebook/sam2.1-hiera-tiny sam2.1_hiera_tiny.pt \
+  --revision de431c4043854a71d8101e17995dfe596bf101a5 --local-dir models/sam2
+```
+
+The CoTracker3 hub loader retrieves the released `scaled_online.pth` and `scaled_offline.pth` checkpoints when each is first used. The SAM wrapper imports the pinned checkout through `--sam-repo` and runs with optional mask postprocessing disabled, so the extra CUDA extension is unnecessary.
+
+### Process videos and generate candidates
+
+The benchmark loader decodes each clip, resizes video and point coordinates to 384 × 512, and uses the first labeled visible frame as each point's query. Coordinates and visibility annotations after the query are used to score predictions.
+
+```bash
+DATA=inputs/RoboTrack-Bench
+DINO=models/dinov2-small
+SAM=models/sam2/sam2.1_hiera_tiny.pt
+RUN=runs/full
+
+for split in pilot check; do
+  ids="data/splits/recovery-$split-clips.txt"
+  python cs302_robotrack.py prepare --data-root "$DATA" --clips "$ids" \
+    --cotracker-repo vendor/co-tracker --dino "$DINO" --cache "$RUN/baseline"
+  python cs302_multi_recovery.py prepare-masks --input "$RUN/baseline" --clips "$ids" \
+    --data-root "$DATA" --mask-cache "$RUN/masks" --sam-repo vendor/sam2 \
+    --sam-checkpoint "$SAM"
+  python cs302_multi_recovery.py prepare-candidates --input "$RUN/baseline" --clips "$ids" \
+    --data-root "$DATA" --mask-cache "$RUN/masks" --cache "$RUN/candidates" \
+    --cotracker-repo vendor/co-tracker --dino "$DINO"
+done
+```
+
+The stages cache their results by clip and skip completed items on a rerun. Use a fresh output directory when changing the checkpoints, inputs or candidate settings. Reduce `--batch-size` for candidate tracking if GPU memory is limited. GPU kernels may introduce small numerical differences. The CPU replay uses the exact archived inputs for the published scores.
+
+### Calibrate and evaluate
+
+```bash
+python cs302_verified_recovery.py calibrate --input "$RUN/baseline" \
+  --clips data/splits/recovery-pilot-clips.txt --candidates "$RUN/candidates" \
+  --masks "$RUN/masks" --config "$RUN/verified-calibration.json"
+
+python cs302_refined_recovery.py prepare-offline --input "$RUN/baseline" \
+  --clips data/splits/recovery-check-clips.txt --data-root "$DATA" \
+  --cotracker-repo vendor/co-tracker --cache "$RUN/offline"
+
+python cs302_refined_recovery.py score --input "$RUN/baseline" \
+  --clips data/splits/recovery-check-clips.txt --candidates "$RUN/candidates" \
+  --masks "$RUN/masks" --config "$RUN/verified-calibration.json" \
+  --offline "$RUN/offline" --out "$RUN/refined-check.json"
+```
+
 ## Other recovery experiments
 
-Use the main pipeline's video, baseline, and mask paths. The following commands recreate the original reverse-refined single candidate and compare it with the multi-candidate paths. The SAM visibility experiment has a separate mask cache that samples predicted coordinates.
+Use the recovery pipeline's video, baseline, and mask paths from the commands above. The following commands recreate the original reverse-refined single candidate and compare it with the multi-candidate paths. The SAM visibility experiment has a separate mask cache that samples predicted coordinates.
 
 ```bash
 RUN=runs/full
@@ -170,7 +251,7 @@ python cs302_recovery.py score --input "$RUN/baseline" --cache "$RUN/adapter-rec
 
 ## External tracker comparison
 
-These explorations use frozen external trackers and the 265-clip public split. They are separate experiments from the final SAM, DINOv2 and CoTracker3 recovery results.
+These earlier experiments use frozen external trackers and the 265-clip public split.
 
 | Method | AJ | δ avg | OA |
 | --- | ---: | ---: | ---: |

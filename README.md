@@ -1,65 +1,58 @@
-# Point Recovery After Occlusion on RoboTrack-Bench
+# Multi-tracker Consensus on RoboTrack-Bench
 
 **CS302 course project · Xintong Zhang and Yunzhen Zhang**
 
-Given a video and a query pixel, our offline tracker recovers its position after gaps in a CoTracker3 trajectory. SAM 2.1 restricts DINOv2's candidate search. CoTracker3 tracks each candidate backward to verify its identity, then uses agreement on later frames to confirm recovery. A second CoTracker3 pass refines visible positions where its trajectory agrees with the original track.
+Our offline method tracks the same query with CoTracker3, RoboTracker and RoboTracker-Warp. At each frame, it picks the location with the strongest confidence-weighted spatial support and averages the predictions near that location.
 
-On the same 20 RoboTrack-Bench videos, the combined method scores **64.063 AJ**, compared with **63.536** for CoTracker3 and **41.476** for PIPs.
+**69.049 AJ** on 20 RoboTrack-Bench videos, **+5.513 points over CoTracker3** and **+1.843 over RoboTracker-Warp**, the strongest single model in the comparison.
 
-[Results and presentation figures](#results-and-presentation-figures) · [CPU replay](#quick-cpu-replay) · [GPU reproduction](#full-gpu-reproduction-from-video) · [Training and calibration](#training-and-calibration) · [Data and attribution](data/README.md)
+[Results and presentation figures](#results-and-presentation-figures) · [CPU replay](#quick-cpu-replay) · [GPU reproduction](#full-gpu-reproduction-from-video) · [Experiment appendix](docs/experiments.md) · [Data and attribution](data/README.md)
 
-![Point tracking, recovery and position refinement](figures/algorithm.png)
+![Three-tracker consensus from shared point queries to a single trajectory](figures/consensus-pipeline.png)
 
 ## Results and presentation figures
 
 ### Final comparison
 
-All methods use the same 20 RoboTrack-Bench videos, query points and evaluation metrics. AJ measures position and visibility together. δ avg averages position accuracy at 1, 2, 4, 8 and 16 pixels after scaling the frame to 256 × 256. OA measures visibility classification accuracy. The reappearance column averages position accuracy on the first visible frame following an annotated occlusion.
+All rows use the same 20 RoboTrack-Bench videos, query frames and annotation set. AJ measures position and visibility together. δ avg averages position accuracy at 1, 2, 4, 8 and 16 pixels on 256 × 256 coordinates. OA measures visibility classification accuracy. Reappearance δ avg is measured on the first visible frame after an annotated occlusion.
 
 | Method | AJ ↑ | δ avg ↑ | OA ↑ | Reappearance δ avg ↑ |
 | --- | ---: | ---: | ---: | ---: |
 | PIPs | 41.476 | 61.831 | 74.373 | 38.571 |
 | CoTracker3 | 63.536 | 77.737 | 89.011 | 59.286 |
-| **CoTracker3 + recovery and position refinement** | **64.063** | 78.236 | 89.040 | 60.476 |
+| RoboTracker | 65.318 | 79.142 | 88.717 | 61.905 |
+| RoboTracker-Warp | 67.206 | 78.779 | 90.905 | 69.762 |
+| **Three-tracker consensus** | **69.049** | 81.417 | 91.380 | 70.476 |
 
-The combined method adds **0.527 AJ points** and **1.190 reappearance δ avg points** over CoTracker3. AJ improves on 16 videos and declines on four. The method runs an additional offline CoTracker3 pass. [PIPs scores by video](results/pips-check.json) · [CoTracker3 and combined-method scores by video](results/refined-recovery-check.json) · [Recovery ablations](docs/experiments.md#recovery-ablations)
+The three-tracker method uses three inference passes, including the more expensive dense Warp model. The individual baselines and the combined method are scored on the same queries. [Consensus and single-tracker scores by video](results/consensus-check.json) · [PIPs scores by video](results/pips-check.json)
 
 ### Metric curves
 
 The top panels show Jaccard and position accuracy at each pixel tolerance. The lower panels show the change against CoTracker3.
 
-![Jaccard and position accuracy by pixel tolerance with changes against CoTracker3](figures/tolerance-curves.png)
+![Pixel-tolerance curves for CoTracker3 and the three-tracker consensus](figures/tolerance-curves.png)
 
-![Paired changes in Average Jaccard by video](figures/paired-aj.png)
-
-### Candidate search analysis
-
-SAM supplied usable regions for 2,098 of 3,232 sampled point-frames. Those regions used **10.8%** of the DINOv2 grid on average and contained **668 of 690** annotated visible points. In the 93 intervals with a visible sampled target, 53 pools contained a point within four pixels and the reverse ranker selected such a point in 35. SAM changed 38 of 185 pools and seven selected seeds. [Coverage and ranking data](results/candidate-diagnostics.json)
-
-![Recovery interval counts with a visible target, a correct candidate and a correct selected point](figures/candidate-diagnostics.png)
+![AJ changes against CoTracker3 across the 20 videos](figures/paired-aj.png)
 
 | Figure | PNG for slides | Editable SVG | Underlying values |
 | --- | --- | --- | --- |
-| Algorithm overview | [PNG](figures/algorithm.png) | [SVG](figures/algorithm.svg) | [Implementation](cs302_refined_recovery.py) |
+| Algorithm overview | [PNG](figures/consensus-pipeline.png) | [SVG](figures/consensus-pipeline.svg) | [Implementation](cs302_trajectory_consensus.py) |
 | Pixel-tolerance curves | [PNG](figures/tolerance-curves.png) | [SVG](figures/tolerance-curves.svg) | [CSV](data/plot-data/tolerance-curves.csv) |
 | Per-video AJ changes | [PNG](figures/paired-aj.png) | [SVG](figures/paired-aj.svg) | [CSV](data/plot-data/paired-aj.csv) |
-| Candidate diagnostics | [PNG](figures/candidate-diagnostics.png) | [SVG](figures/candidate-diagnostics.svg) | [JSON](results/candidate-diagnostics.json) |
 
-Regenerate the figures and CSVs with `python scripts/make_figures.py`. The larger PIPs, learned-fusion and external-tracker comparisons use the larger 265-clip public split. Their results and reproduction notes are in the [experiment appendix](docs/experiments.md).
+Regenerate the figures and CSVs with `python scripts/make_figures.py`. The earlier SAM/DINOv2 recovery and position-refinement experiments are in the [experiment appendix](docs/experiments.md#position-refinement-on-the-final-20-video-split).
 
-## Algorithm
+## Method
 
-1. **Find a lost interval.** CoTracker3 predicts coordinates and confidence from the original query. A run of low-confidence frames triggers the candidate search.
-2. **Propose within SAM regions.** Prompt SAM 2.1 with the original query. Match intermediate and final DINOv2 features against the query and up to two confident pre-gap positions. Select up to four separated space-time peaks, with one full-image option available when masks drift or are missing.
-3. **Verify backward and retrack forward.** Reverse CoTracker3 predictions check each candidate against trusted references. A finite-difference update uses two nearby probes to refine the candidate when its reverse check improves. CoTracker3 then propagates the selected point forward. The final variant also uses up to 16 frames from the verified backward path.
-4. **Accept a recovery.** A candidate with nearby SAM support, sufficient confidence and low reverse cost needs at least two confirmations within the next 32 frames. On a confirmation frame, the high-confidence original track and recovered track must agree within two normalized pixels. The accepted proposal supplies coordinates and visibility for a previously missing frame.
-5. **Refine visible positions.** Run the offline CoTracker3 checkpoint on the same query. When both trajectories see the point and agree within four normalized pixels, use 60% of the original position and 40% of the offline position.
+1. **Track the same query.** Run the three frozen trackers and transform all predictions to the benchmark coordinate system.
+2. **Measure spatial support.** Treat each prediction as a candidate. Weight its neighboring predictions by model confidence and distance from the candidate.
+3. **Pick a consensus location.** Select the candidate with the highest support and average nearby coordinates with the same spatial weights. Pool the trackers' visibility confidences separately.
 
-All model checkpoints stay frozen. The code is organized into [candidate generation](cs302_multi_recovery.py), [recovery verification](cs302_verified_recovery.py), and [position refinement](cs302_refined_recovery.py).
+The pilot selects a spatial scale of two normalized pixels and model priors of 4:2:1 in the order RoboTracker-Warp, RoboTracker and CoTracker3. The selected rule is fixed before scoring the 20 evaluation clips. [Pilot grid](results/consensus-calibration.json)
 
 ## Environment setup
 
-The recorded GPU runs used Linux, Python 3.12, an NVIDIA A100, PyTorch 2.5.1 with CUDA 12.4 and torchvision 0.20.1. The numeric replay runs on CPU. Start at the root of the cloned project.
+The numeric replay runs on CPU. We used Linux and Python 3.12. The CoTracker3 and RoboTracker GPU environment uses PyTorch 2.5.1 with CUDA 12.4 and torchvision 0.20.1. RoboTracker-Warp uses a separate environment described below. Start at the root of the cloned project.
 
 ```bash
 python3.12 -m venv .venv
@@ -89,75 +82,63 @@ python -m pip install -e vendor/robotrack
 
 ## Quick CPU replay
 
-The repository includes processed RoboTrack annotations, CoTracker3 trajectories, proposal trajectories and SAM masks for all 33 project clips, plus offline CoTracker3 and PIPs tracks for the 20 evaluation clips. This replay requires the environment above and evaluates the saved numerical predictions without fetching videos or checkpoints.
+The repository includes numerical predictions and annotations for the 13 pilot and 20 evaluation clips. The replay selects the consensus rule and scores it without downloading videos or model weights.
 
 ```bash
 bash scripts/replay.sh
 ```
 
-The script selects the recovery rule on the 13 pilot clips and evaluates it on the fixed 20-clip list. The main comparison is reproduced in `runs/replay/refined-check.json` and `runs/replay/pips.json`. The calibration and earlier recovery-only comparison are written to `runs/replay/calibration.json` and `runs/replay/check.json`. Regenerate the mask and proposal statistics with `python scripts/recovery_diagnostics.py`. [Replay input formats and license notices](data/README.md)
+The main outputs are `runs/replay/consensus-calibration.json`, `runs/replay/consensus-check.json` and `runs/replay/pips.json`. The script also reproduces the earlier recovery reports. [Replay formats and attribution](data/README.md)
 
 ## Full GPU reproduction from video
 
-### Download the input data and models
-
-The default download retrieves only the 13 pilot and 20 evaluation clips from the pinned RoboTrack-Bench revision. Add `--public` to fetch the larger public-video split used in the appendix.
+Download the 33 benchmark videos and set up the tracker code from the repository root. The second environment isolates the Warp model's requirements.
 
 ```bash
 python scripts/download_benchmark.py
 git clone https://github.com/facebookresearch/co-tracker.git vendor/co-tracker
 git -C vendor/co-tracker checkout 26573edde8e6da9104b931cee39db6af8bf81a06
-git clone https://github.com/facebookresearch/sam2.git vendor/sam2
-git -C vendor/sam2 checkout 2b90b9f5ceec907a1c18123530e92e794ad901a4
+git clone https://github.com/facebookresearch/cowtracker.git vendor/cowtracker
+git -C vendor/cowtracker checkout 1454f20045d3b514e5b8417907152677f3dba621
+git -C vendor/cowtracker submodule update --init --recursive
+conda env create -f vendor/cowtracker/environments.yml
+conda run -n cowtracker python -m pip install -e "$PWD/vendor/robotrack[warp]"
 
-hf download facebook/dinov2-small config.json model.safetensors \
-  --revision ed25f3a31f01632728cabb09d1542f84ab7b0056 --local-dir models/dinov2-small
-hf download facebook/sam2.1-hiera-tiny sam2.1_hiera_tiny.pt \
-  --revision de431c4043854a71d8101e17995dfe596bf101a5 --local-dir models/sam2
+hf download allenai/RoboTracker robotracker.pth \
+  --revision 21c9763f776bbaaf25d94c10a2b2e52748af0b8f --local-dir models/robotracker
+hf download allenai/RoboTracker-Warp robotracker_warp.pth \
+  --revision 8b633850657078bd2c2db527b68ce317d18b3f19 --local-dir models/robotracker-warp
 ```
 
-The CoTracker3 hub loader retrieves the released `scaled_online.pth` and `scaled_offline.pth` checkpoints when each is first used. The SAM wrapper imports the pinned checkout through `--sam-repo` and runs with optional mask postprocessing disabled, so the extra CUDA extension is unnecessary.
+RoboTracker-Warp uses the official CoWTracker stack and noncommercial weights. Its upstream evaluation needs approximately 47 GB of GPU memory. [Upstream Warp prerequisites](https://github.com/allenai/robotrack/blob/a731bd9f1fe4fe742929cf14c7b58300c19899c3/README.md#robotracker-warp-and-cowtracker)
 
-### Process videos and generate candidates
+### Export predictions and score the consensus
 
-The benchmark loader decodes each clip, resizes video and point coordinates to 384 × 512, and uses the first labeled visible frame as each point's query. Coordinates and visibility annotations after the query are used to score predictions.
+The evaluators query each point on its first labeled visible frame and export trajectories in source-image coordinates. The preparation step converts the predictions and annotations to 256 × 256 evaluation coordinates.
 
 ```bash
 DATA=inputs/RoboTrack-Bench
-DINO=models/dinov2-small
-SAM=models/sam2/sam2.1_hiera_tiny.pt
-RUN=runs/full
+RUN=runs/consensus
+PRED="$RUN/predictions"
+mapfile -t clip_ids < <(cat data/splits/recovery-{pilot,check}-clips.txt)
 
-for split in pilot check; do
-  ids="data/splits/recovery-$split-clips.txt"
-  python cs302_robotrack.py prepare --data-root "$DATA" --clips "$ids" \
-    --cotracker-repo vendor/co-tracker --dino "$DINO" --cache "$RUN/baseline"
-  python cs302_multi_recovery.py prepare-masks --input "$RUN/baseline" --clips "$ids" \
-    --data-root "$DATA" --mask-cache "$RUN/masks" --sam-repo vendor/sam2 \
-    --sam-checkpoint "$SAM"
-  python cs302_multi_recovery.py prepare-candidates --input "$RUN/baseline" --clips "$ids" \
-    --data-root "$DATA" --mask-cache "$RUN/masks" --cache "$RUN/candidates" \
-    --cotracker-repo vendor/co-tracker --dino "$DINO"
-done
-```
+python scripts/export_cotracker_baseline.py --repo vendor/co-tracker --mode online \
+  --data-root "$DATA" --clips "${clip_ids[@]}" --save-predictions "$PRED/pred_cotracker3_online" \
+  --out "$RUN/cotracker3.json"
+python -m robotrack.eval_alltracker --checkpoint models/robotracker/robotracker.pth \
+  --data-root "$DATA" --clips "${clip_ids[@]}" --save-predictions "$PRED/pred_robotracker" \
+  --out "$RUN/robotracker.json"
+conda run -n cowtracker --no-capture-output python -m robotrack.eval_cowtracker \
+  --cowtracker-repo vendor/cowtracker --checkpoint models/robotracker-warp/robotracker_warp.pth \
+  --data-root "$DATA" --clips "${clip_ids[@]}" --save-predictions "$PRED/pred_robotracker-warp" \
+  --out "$RUN/robotracker-warp.json"
 
-The stages cache their results by clip and skip completed items on a rerun. Use a fresh output directory when changing the checkpoints, inputs or candidate settings. Reduce `--batch-size` for candidate tracking if GPU memory is limited. GPU kernels may introduce small numerical differences. The CPU replay uses the exact archived inputs for the published scores.
-
-### Calibrate and evaluate
-
-```bash
-python cs302_verified_recovery.py calibrate --input "$RUN/baseline" \
-  --clips data/splits/recovery-pilot-clips.txt --candidates "$RUN/candidates" \
-  --masks "$RUN/masks" --config "$RUN/verified-calibration.json"
-
-python cs302_refined_recovery.py prepare-offline --input "$RUN/baseline" \
-  --clips data/splits/recovery-check-clips.txt --data-root "$DATA" \
-  --cotracker-repo vendor/co-tracker --cache "$RUN/offline"
-
-python cs302_refined_recovery.py score --input "$RUN/baseline" \
-  --clips data/splits/recovery-check-clips.txt --candidates "$RUN/candidates" \
-  --masks "$RUN/masks" --config "$RUN/verified-calibration.json" \
-  --offline "$RUN/offline" --out "$RUN/refined-check.json"
+python cs302_consensus.py prepare --preset three --predictions "$PRED" \
+  --data-root "$DATA" --cache "$RUN/cache"
+python cs302_trajectory_consensus.py calibrate --cache "$RUN/cache" \
+  --clips data/splits/recovery-pilot-clips.txt --config "$RUN/config.json"
+python cs302_trajectory_consensus.py score --cache "$RUN/cache" \
+  --clips data/splits/recovery-check-clips.txt --config "$RUN/config.json" --out "$RUN/check.json"
 ```
 
 ### Reproduce the PIPs baseline
@@ -169,18 +150,14 @@ hf download aharley/pips model-000200000.pth --local-dir models/pips
 
 python cs302_pips.py --repo vendor/pips --checkpoint models/pips/model-000200000.pth \
   --data-root "$DATA" --clips data/splits/recovery-check-clips.txt --out "$RUN/pips"
-python -m scripts.score_pips --input "$RUN/baseline" --predictions "$RUN/pips" \
+python -m scripts.score_pips --input data/replay/baseline --predictions "$RUN/pips" \
   --clips data/splits/recovery-check-clips.txt --out "$RUN/pips.json"
 ```
 
 ## Training and calibration
 
-The final pipeline uses frozen pretrained models. Its fitting step is a small grid search over the reverse-check cost, number of confirmations and confirmation horizon on the 13 pilot videos. The resulting settings are fixed for the 20-video evaluation. This was the comparison split used throughout the iterative project. [Calibration grid](results/verified-recovery-calibration.json) · [Simulation validation](results/simulation-validation.json)
-
-The earlier trainable comparisons fit only a position fusion head, a visibility head, a temporal gate or a DINOv2 feature adapter. The [experiment appendix](docs/experiments.md) gives the RoboTrack-15M subset command, training commands and baseline evaluation instructions.
+All three pretrained trackers remain frozen. Calibration runs a nine-setting grid on the 13 pilot clips. Evaluation uses 20 clips distinct from the pilot. The experiment appendix documents the evaluation rule and the earlier learned heads, including their synthetic training data and commands. [Calibration grid](results/consensus-calibration.json) · [Experiment protocols](docs/experiments.md#main-consensus-evaluation-protocol)
 
 ## Data and source attribution
 
-RoboTrack-Bench and RoboTrack-15M were released by Ai2. The packaged replay includes resized annotation arrays and our numerical predictions. Download commands fetch the upstream videos and pretrained checkpoints under their original terms. [Data format, source revisions and attribution](data/README.md)
-
-The baseline implementations use [PIPs](https://github.com/aharley/pips) and [CoTracker3](https://github.com/facebookresearch/co-tracker). The recovery pipeline also uses [DINOv2](https://github.com/facebookresearch/dinov2), [SAM 2](https://github.com/facebookresearch/sam2), and the [RoboTrack evaluation code](https://github.com/allenai/robotrack).
+RoboTrack-Bench and RoboTrack-15M were released by Ai2. This repository includes processed annotation arrays and numerical predictions. The download scripts fetch the original videos and pretrained models from their sources. [Data formats, model references and licenses](data/README.md)

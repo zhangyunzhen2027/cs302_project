@@ -66,19 +66,13 @@ def style_axis(axis):
     axis.set_axisbelow(True)
 
 
-def pipeline(output):
-    fig, ax = plt.subplots(figsize=(13, 2.75))
-    ax.set(xlim=(0, 13), ylim=(.47, 3.15))
+def pipeline(output, name, title, subtitle, steps):
+    width = len(steps) * 2.6
+    fig, ax = plt.subplots(figsize=(width, 2.75))
+    ax.set(xlim=(0, width), ylim=(.47, 3.15))
     ax.axis("off")
-    ax.text(.12, 2.96, "Point recovery and position refinement", fontsize=25, weight="bold", color=NAVY)
-    ax.text(.12, 2.59, "Offline recovery with frozen CoTracker3, SAM 2.1 and DINOv2", color=GRAY, fontsize=12)
-    steps = (
-        ("Track the point", "CoTracker3 starts at\nthe labeled query."),
-        ("Find candidates", "SAM guides DINOv2\nsearch for anchors."),
-        ("Rank backward", "Reverse tracks check\ntrusted references."),
-        ("Verify recovery", "Confirm agreement\nin later frames."),
-        ("Refine positions", "Combine nearby online\nand offline tracks."),
-    )
+    ax.text(.12, 2.96, title, fontsize=25, weight="bold", color=NAVY)
+    ax.text(.12, 2.59, subtitle, color=GRAY, fontsize=12)
     for i, (title, description) in enumerate(steps):
         x = .12 + 2.62 * i
         color = TEAL if i == len(steps) - 1 else NAVY
@@ -89,7 +83,7 @@ def pipeline(output):
         if i < len(steps) - 1:
             ax.annotate("", (x + 2.51, 1.44), (x + 2.31, 1.44),
                         arrowprops={"arrowstyle": "->", "color": GRAY, "lw": 1.6})
-    save(fig, output, "algorithm")
+    save(fig, output, name)
 
 
 def ablation_chart(results, output, csv_dir):
@@ -120,9 +114,9 @@ def metric_curve(report, method, prefix):
 
 
 def tolerance_curves(report, output, csv_dir):
-    base = "cotracker3"
-    final = "recovery_and_position_refinement"
-    labels = {base: "CoTracker3", final: "Recovery + position refinement"}
+    base = "cotracker3_online"
+    final = "trajectory_consensus"
+    labels = {base: "CoTracker3", final: "Three-tracker consensus"}
     fig, axes = plt.subplots(2, 2, figsize=(12, 7.5), layout="constrained",
                              gridspec_kw={"height_ratios": [2.2, 1]})
     fig.suptitle("Performance across pixel tolerances", fontsize=23, weight="bold", x=.03, ha="left")
@@ -156,8 +150,8 @@ def tolerance_curves(report, output, csv_dir):
 
 
 def paired_chart(report, output, csv_dir):
-    base = {row["clip"]: row["aj"] * 100 for row in report["cotracker3"]["clips"]}
-    final = {row["clip"]: row["aj"] * 100 for row in report["recovery_and_position_refinement"]["clips"]}
+    base = {row["clip"]: row["aj"] * 100 for row in report["cotracker3_online"]["clips"]}
+    final = {row["clip"]: row["aj"] * 100 for row in report["trajectory_consensus"]["clips"]}
     pairs = sorted([(name, base[name], final[name], final[name] - base[name]) for name in base], key=lambda item: item[3])
     delta = np.array([row[3] for row in pairs])
     positions = np.arange(1, len(pairs) + 1)
@@ -171,12 +165,12 @@ def paired_chart(report, output, csv_dir):
     subtitle = (f"Mean {delta.mean():+.3f} points   •   {positive.sum()} improved   "
                 f"•   {tied.sum()} tied   •   {negative.sum()} declined")
     ax.text(0, 1.005, subtitle, transform=ax.transAxes, color=GRAY, fontsize=10)
-    ax.set(xlabel="Video rank by AJ change", ylabel="Combined method minus CoTracker3 (points)")
+    ax.set(xlabel="Video rank by AJ change", ylabel="Consensus minus CoTracker3 (points)")
     ax.set_xticks(positions)
     ax.grid(axis="y", color=LIGHT, lw=.7)
     style_axis(ax)
     save(fig, output, "paired-aj")
-    write_csv(csv_dir / "paired-aj.csv", ("rank", "clip", "cotracker3_aj_pct", "combined_aj_pct", "aj_delta_points"),
+    write_csv(csv_dir / "paired-aj.csv", ("rank", "clip", "cotracker3_aj_pct", "consensus_aj_pct", "aj_delta_points"),
               [(rank, *row) for rank, row in zip(positions, pairs)])
 
 
@@ -209,8 +203,22 @@ def main():
         "axes.labelcolor": NAVY, "xtick.color": GRAY, "ytick.color": NAVY,
         "svg.fonttype": "none", "svg.hashsalt": "cs302-point-recovery",
     })
-    report = read(args.results / "refined-recovery-check.json")
-    pipeline(args.output)
+    report = read(args.results / "consensus-check.json")
+    pipeline(args.output, "consensus-pipeline", "Three-tracker spatial consensus",
+             "CoTracker3, RoboTracker and RoboTracker-Warp", (
+                 ("Track the query", "Run all three trackers\nfrom the same point."),
+                 ("Measure support", "Weight nearby tracks\nby confidence."),
+                 ("Pick a location", "Take the candidate\nwith most support."),
+                 ("Refine the point", "Average neighboring\npredictions."),
+             ))
+    pipeline(args.output, "algorithm", "Point recovery and position refinement",
+             "Offline recovery with frozen CoTracker3, SAM 2.1 and DINOv2", (
+                 ("Track the point", "CoTracker3 starts at\nthe labeled query."),
+                 ("Find candidates", "SAM guides DINOv2\nsearch for anchors."),
+                 ("Rank backward", "Reverse tracks check\ntrusted references."),
+                 ("Verify recovery", "Confirm agreement\nin later frames."),
+                 ("Refine positions", "Combine nearby online\nand offline tracks."),
+             ))
     ablation_chart(args.results, args.output, args.csv)
     tolerance_curves(report, args.output, args.csv)
     paired_chart(report, args.output, args.csv)

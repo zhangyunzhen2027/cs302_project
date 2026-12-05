@@ -1,0 +1,112 @@
+{
+  "settings": {
+    "radius": 2,
+    "prior": [
+      4,
+      2,
+      1
+    ]
+  },
+  "pilot_aj": 70.41885352532948,
+  "grid": [
+    {
+      "settings": {
+        "radius": 2,
+        "prior": [
+          4,
+          2,
+          1
+        ]
+      },
+      "pilot_aj": 70.41885352532948
+    },
+    {
+      "settings": {
+        "radius": 2,
+        "prior": [
+          2,
+          1,
+          1
+        ]
+      },
+      "pilot_aj": 69.2892363528465
+    },
+    {
+      "settings": {
+        "radius": 2,
+        "prior": [
+          1,
+          1,
+          1
+        ]
+      },
+      "pilot_aj": 67.22861519704266
+    },
+    {
+      "settings": {
+        "radius": 4,
+        "prior": [
+          4,
+          2,
+          1
+        ]
+      },
+      "pilot_aj": 70.24780804210977
+    },
+    {
+      "settings": {
+        "radius": 4,
+        "prior": [
+          2,
+          1,
+          1
+        ]
+      },
+      "pilot_aj": 69.26104209959057
+    },
+    {
+      "settings": {
+        "radius": 4,
+        "prior": [
+          1,
+          1,
+          1
+        ]
+      },
+      "pilot_aj": 67.13143867909805
+    },
+    {
+      "settings": {
+        "radius": 8,
+        "prior": [
+          4,
+          2,
+          1
+        ]
+      },
+      "pilot_aj": 69.62138078125506
+    },
+    {
+      "settings": {
+        "radius": 8,
+        "prior": [
+          2,
+          1,
+          1
+        ]
+      },
+      "pilot_aj": 68.71747825349603
+    },
+    {
+      "settings": {
+        "radius": 8,
+        "prior": [
+          1,
+          1,
+          1
+        ]
+      },
+      "pilot_aj": 66.74304808898852
+    }
+  ]
+}

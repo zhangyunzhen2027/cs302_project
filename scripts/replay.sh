@@ -22,3 +22,11 @@ common=(
 
 "$python_bin" cs302_refined_recovery.py score "${common[@]}" --clips data/splits/recovery-check-clips.txt \
   --offline data/replay/offline --out "$output/refined-check.json"
+
+consensus=(
+  --cache data/replay/consensus
+  --config "$output/consensus-calibration.json"
+)
+"$python_bin" cs302_trajectory_consensus.py calibrate "${consensus[@]}" --clips data/splits/recovery-pilot-clips.txt
+"$python_bin" cs302_trajectory_consensus.py score "${consensus[@]}" --clips data/splits/recovery-check-clips.txt \
+  --out "$output/consensus-check.json"
