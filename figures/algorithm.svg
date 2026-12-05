@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="754.2pt" height="214.503294pt" viewBox="0 0 754.2 214.503294" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 214.503294
+L 754.2 214.503294
+L 754.2 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 23.328 165.184894
+L 142.74 165.184894
+Q 148.32 165.184894 148.32 159.552894
+L 148.32 78.452094
+Q 148.32 72.820094 142.74 72.820094
+L 23.328 72.820094
+Q 17.748 72.820094 17.748 78.452094
+L 17.748 159.552894
+Q 17.748 165.184894 23.328 165.184894
+z
+" clip-path="url(#p90abc1c328)" style="fill: #14273c"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 169.524 165.184894
+L 288.936 165.184894
+Q 294.516 165.184894 294.516 159.552894
+L 294.516 78.452094
+Q 294.516 72.820094 288.936 72.820094
+L 169.524 72.820094
+Q 163.944 72.820094 163.944 78.452094
+L 163.944 159.552894
+Q 163.944 165.184894 169.524 165.184894
+z
+" clip-path="url(#p90abc1c328)" style="fill: #14273c"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 315.72 165.184894
+L 435.132 165.184894
+Q 440.712 165.184894 440.712 159.552894
+L 440.712 78.452094
+Q 440.712 72.820094 435.132 72.820094
+L 315.72 72.820094
+Q 310.14 72.820094 310.14 78.452094
+L 310.14 159.552894
+Q 310.14 165.184894 315.72 165.184894
+z
+" clip-path="url(#p90abc1c328)" style="fill: #14273c"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 461.916 165.184894
+L 581.328 165.184894
+Q 586.908 165.184894 586.908 159.552894
+L 586.908 78.452094
+Q 586.908 72.820094 581.328 72.820094
+L 461.916 72.820094
+Q 456.336 72.820094 456.336 78.452094
+L 456.336 159.552894
+Q 456.336 165.184894 461.916 165.184894
+z
+" clip-path="url(#p90abc1c328)" style="fill: #14273c"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 608.112 165.184894
+L 727.524 165.184894
+Q 733.104 165.184894 733.104 159.552894
+L 733.104 78.452094
+Q 733.104 72.820094 727.524 72.820094
+L 608.112 72.820094
+Q 602.532 72.820094 602.532 78.452094
+L 602.532 159.552894
+Q 602.532 165.184894 608.112 165.184894
+z
+" clip-path="url(#p90abc1c328)" style="fill: #087e82"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 25px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #14273c" x="21.096" y="33.396094" transform="rotate(-0 21.096 33.396094)">Recovering a lost point</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #667687" x="21.096" y="54.234494" transform="rotate(-0 21.096 54.234494)">Offline recovery with frozen CoTracker3, SAM 2.1 and DINOv2</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #ffffff" x="28.35" y="100.980094" transform="rotate(-0 28.35 100.980094)">Track the point</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #edf5f7" transform="translate(28.35 124.348131)">CoTracker3 starts at</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #edf5f7" transform="translate(28.35 136.457756)">the labeled query.</text>
+   </g>
+   <g id="patch_7">
+    <path d="M 151.996588 119.002494
+Q 155.575938 119.002494 157.366433 119.002494
+" style="fill: none; stroke: #667687; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 152.966433 116.802494
+L 157.366433 119.002494
+L 152.966433 121.202494
+" style="fill: none; stroke: #667687; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #ffffff" x="174.546" y="100.980094" transform="rotate(-0 174.546 100.980094)">Limit the search</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #edf5f7" transform="translate(174.546 124.348131)">SAM propagates an</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #edf5f7" transform="translate(174.546 136.457756)">object mask.</text>
+   </g>
+   <g id="patch_8">
+    <path d="M 298.192588 119.002494
+Q 301.771938 119.002494 303.562433 119.002494
+" style="fill: none; stroke: #667687; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 299.162433 116.802494
+L 303.562433 119.002494
+L 299.162433 121.202494
+" style="fill: none; stroke: #667687; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #ffffff" x="320.742" y="100.980094" transform="rotate(-0 320.742 100.980094)">Propose anchors</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #edf5f7" transform="translate(320.742 124.348131)">DINOv2 finds up to</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #edf5f7" transform="translate(320.742 136.457756)">four candidates.</text>
+   </g>
+   <g id="patch_9">
+    <path d="M 444.388588 119.002494
+Q 447.967938 119.002494 449.758433 119.002494
+" style="fill: none; stroke: #667687; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 445.358433 116.802494
+L 449.758433 119.002494
+L 445.358433 121.202494
+" style="fill: none; stroke: #667687; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #ffffff" x="466.938" y="100.980094" transform="rotate(-0 466.938 100.980094)">Rank backward</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #edf5f7" transform="translate(466.938 124.348131)">Reverse tracks check</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #edf5f7" transform="translate(466.938 136.457756)">trusted references.</text>
+   </g>
+   <g id="patch_10">
+    <path d="M 590.584588 119.002494
+Q 594.163938 119.002494 595.954433 119.002494
+" style="fill: none; stroke: #667687; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 591.554433 116.802494
+L 595.954433 119.002494
+L 591.554433 121.202494
+" style="fill: none; stroke: #667687; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #ffffff" x="613.134" y="100.980094" transform="rotate(-0 613.134 100.980094)">Verify recovery</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #edf5f7" transform="translate(613.134 124.348131)">Confirm agreement</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #edf5f7" transform="translate(613.134 136.457756)">in later frames.</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #667687" x="21.096" y="187.149694" transform="rotate(-0 21.096 187.149694)">The final output visibility threshold is 0.75.</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p90abc1c328">
+   <rect x="14.4" y="22.695294" width="725.4" height="177.408"/>
+  </clipPath>
+ </defs>
+</svg>

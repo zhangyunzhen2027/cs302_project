@@ -1,0 +1,136 @@
+{
+  "confirmation": {
+    "threshold": 4,
+    "min_run": 1,
+    "aj": 62.875997777825965,
+    "grid": [
+      {
+        "threshold": 0,
+        "min_run": 1,
+        "aj": 62.78561538620179
+      },
+      {
+        "threshold": 0,
+        "min_run": 3,
+        "aj": 62.758654124021916
+      },
+      {
+        "threshold": 0,
+        "min_run": 5,
+        "aj": 62.758654124021916
+      },
+      {
+        "threshold": 1,
+        "min_run": 1,
+        "aj": 62.756545089439975
+      },
+      {
+        "threshold": 1,
+        "min_run": 3,
+        "aj": 62.717364787649664
+      },
+      {
+        "threshold": 1,
+        "min_run": 5,
+        "aj": 62.717364787649664
+      },
+      {
+        "threshold": 2,
+        "min_run": 1,
+        "aj": 62.75242112952193
+      },
+      {
+        "threshold": 2,
+        "min_run": 3,
+        "aj": 62.7254505313796
+      },
+      {
+        "threshold": 2,
+        "min_run": 5,
+        "aj": 62.7254505313796
+      },
+      {
+        "threshold": 4,
+        "min_run": 1,
+        "aj": 62.875997777825965
+      },
+      {
+        "threshold": 4,
+        "min_run": 3,
+        "aj": 62.855128691963436
+      },
+      {
+        "threshold": 4,
+        "min_run": 5,
+        "aj": 62.82852778246561
+      }
+    ]
+  },
+  "veto": {
+    "threshold": 0,
+    "min_run": 1,
+    "aj": 62.74474959366228,
+    "grid": [
+      {
+        "threshold": 0,
+        "min_run": 1,
+        "aj": 62.74474959366228
+      },
+      {
+        "threshold": 0,
+        "min_run": 3,
+        "aj": 62.73501316364363
+      },
+      {
+        "threshold": 0,
+        "min_run": 5,
+        "aj": 62.68090979584895
+      },
+      {
+        "threshold": -1,
+        "min_run": 1,
+        "aj": 62.73501316364363
+      },
+      {
+        "threshold": -1,
+        "min_run": 3,
+        "aj": 62.73501316364363
+      },
+      {
+        "threshold": -1,
+        "min_run": 5,
+        "aj": 62.68090979584895
+      },
+      {
+        "threshold": -2,
+        "min_run": 1,
+        "aj": 62.73501316364363
+      },
+      {
+        "threshold": -2,
+        "min_run": 3,
+        "aj": 62.73501316364363
+      },
+      {
+        "threshold": -2,
+        "min_run": 5,
+        "aj": 62.68090979584895
+      },
+      {
+        "threshold": -4,
+        "min_run": 1,
+        "aj": 62.73292209879593
+      },
+      {
+        "threshold": -4,
+        "min_run": 3,
+        "aj": 62.73493876609012
+      },
+      {
+        "threshold": -4,
+        "min_run": 5,
+        "aj": 62.680835855700636
+      }
+    ]
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "settings": {
+    "max_cycle_cost": 3,
+    "required_confirmations": 2,
+    "future_frames": 32
+  },
+  "pilot_aj": 62.24662623585391,
+  "grid": [
+    {
+      "settings": {
+        "max_cycle_cost": 3,
+        "required_confirmations": 2,
+        "future_frames": 8
+      },
+      "pilot_aj": 62.23193181341416
+    },
+    {
+      "settings": {
+        "max_cycle_cost": 3,
+        "required_confirmations": 2,
+        "future_frames": 16
+      },
+      "pilot_aj": 62.230134543510104
+    },
+    {
+      "settings": {
+        "max_cycle_cost": 3,
+        "required_confirmations": 2,
+        "future_frames": 32
+      },
+      "pilot_aj": 62.24662623585391
+    },
+    {
+      "settings": {
+        "max_cycle_cost": 3,
+        "required_confirmations": 4,
+        "future_frames": 8
+      },
+      "pilot_aj": 62.229772408160876
+    },
+    {
+      "settings": {
+        "max_cycle_cost": 3,
+        "required_confirmations": 4,
+        "future_frames": 16
+      },
+      "pilot_aj": 62.240774810560914
+    },
+    {
+      "settings": {
+        "max_cycle_cost": 3,
+        "required_confirmations": 4,
+        "future_frames": 32
+      },
+      "pilot_aj": 62.240774810560914
+    },
+    {
+      "settings": {
+        "max_cycle_cost": 5,
+        "required_confirmations": 2,
+        "future_frames": 8
+      },
+      "pilot_aj": 62.23193181341416
+    },
+    {
+      "settings": {
+        "max_cycle_cost": 5,
+        "required_confirmations": 2,
+        "future_frames": 16
+      },
+      "pilot_aj": 62.230134543510104
+    },
+    {
+      "settings": {
+        "max_cycle_cost": 5,
+        "required_confirmations": 2,
+        "future_frames": 32
+      },
+      "pilot_aj": 62.24662623585391
+    },
+    {
+      "settings": {
+        "max_cycle_cost": 5,
+        "required_confirmations": 4,
+        "future_frames": 8
+      },
+      "pilot_aj": 62.229772408160876
+    },
+    {
+      "settings": {
+        "max_cycle_cost": 5,
+        "required_confirmations": 4,
+        "future_frames": 16
+      },
+      "pilot_aj": 62.240774810560914
+    },
+    {
+      "settings": {
+        "max_cycle_cost": 5,
+        "required_confirmations": 4,
+        "future_frames": 32
+      },
+      "pilot_aj": 62.240774810560914
+    },
+    {
+      "settings": {
+        "max_cycle_cost": 8,
+        "required_confirmations": 2,
+        "future_frames": 8
+      },
+      "pilot_aj": 62.23193181341416
+    },
+    {
+      "settings": {
+        "max_cycle_cost": 8,
+        "required_confirmations": 2,
+        "future_frames": 16
+      },
+      "pilot_aj": 62.230134543510104
+    },
+    {
+      "settings": {
+        "max_cycle_cost": 8,
+        "required_confirmations": 2,
+        "future_frames": 32
+      },
+      "pilot_aj": 62.24662623585391
+    },
+    {
+      "settings": {
+        "max_cycle_cost": 8,
+        "required_confirmations": 4,
+        "future_frames": 8
+      },
+      "pilot_aj": 62.229772408160876
+    },
+    {
+      "settings": {
+        "max_cycle_cost": 8,
+        "required_confirmations": 4,
+        "future_frames": 16
+      },
+      "pilot_aj": 62.240774810560914
+    },
+    {
+      "settings": {
+        "max_cycle_cost": 8,
+        "required_confirmations": 4,
+        "future_frames": 32
+      },
+      "pilot_aj": 62.240774810560914
+    }
+  ]
+}

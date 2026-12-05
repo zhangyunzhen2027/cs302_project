@@ -1,0 +1,13 @@
+{
+  "events": 185,
+  "visible_events": 93,
+  "candidate_hits_4px": 53,
+  "ranked_hits_4px": 35,
+  "pools_changed_by_sam": 38,
+  "seeds_changed_by_sam": 7,
+  "sampled_point_frames": 3232,
+  "usable_masks": 2098,
+  "visible_points_with_usable_mask": 690,
+  "visible_points_inside_mask": 668,
+  "mean_mask_grid_fraction": 0.10765492784081916
+}

@@ -1,0 +1,67 @@
+{
+  "cycle_limit": 5,
+  "advantage": 0.6,
+  "aj": 61.683432879483966,
+  "grid": [
+    {
+      "cycle_limit": 5,
+      "advantage": 0.15,
+      "aj": 61.04135415816461
+    },
+    {
+      "cycle_limit": 5,
+      "advantage": 0.25,
+      "aj": 61.03834561895366
+    },
+    {
+      "cycle_limit": 5,
+      "advantage": 0.4,
+      "aj": 61.072939641212734
+    },
+    {
+      "cycle_limit": 5,
+      "advantage": 0.6,
+      "aj": 61.683432879483966
+    },
+    {
+      "cycle_limit": 8,
+      "advantage": 0.15,
+      "aj": 60.994616367392375
+    },
+    {
+      "cycle_limit": 8,
+      "advantage": 0.25,
+      "aj": 60.99160596156591
+    },
+    {
+      "cycle_limit": 8,
+      "advantage": 0.4,
+      "aj": 61.02603325436099
+    },
+    {
+      "cycle_limit": 8,
+      "advantage": 0.6,
+      "aj": 61.63293667786009
+    },
+    {
+      "cycle_limit": 12,
+      "advantage": 0.15,
+      "aj": 60.424850442930925
+    },
+    {
+      "cycle_limit": 12,
+      "advantage": 0.25,
+      "aj": 60.46425205321116
+    },
+    {
+      "cycle_limit": 12,
+      "advantage": 0.4,
+      "aj": 60.54389925286333
+    },
+    {
+      "cycle_limit": 12,
+      "advantage": 0.6,
+      "aj": 61.21524398788713
+    }
+  ]
+}

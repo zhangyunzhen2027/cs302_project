@@ -1,0 +1,492 @@
+{
+  "settings": {
+    "source": "sam_fill",
+    "max_cycle_error": 3,
+    "max_near_distance": 2,
+    "min_confidence": 0.75,
+    "allow_far": true
+  },
+  "aj": 62.475424978804284,
+  "grid": [
+    {
+      "settings": {
+        "source": "sam",
+        "max_cycle_error": 3,
+        "max_near_distance": 2,
+        "min_confidence": 0.75,
+        "allow_far": false
+      },
+      "aj": 62.19770707862542
+    },
+    {
+      "settings": {
+        "source": "sam",
+        "max_cycle_error": 3,
+        "max_near_distance": 2,
+        "min_confidence": 0.75,
+        "allow_far": true
+      },
+      "aj": 62.38406082843381
+    },
+    {
+      "settings": {
+        "source": "sam",
+        "max_cycle_error": 3,
+        "max_near_distance": 2,
+        "min_confidence": 0.85,
+        "allow_far": false
+      },
+      "aj": 62.19770707862542
+    },
+    {
+      "settings": {
+        "source": "sam",
+        "max_cycle_error": 3,
+        "max_near_distance": 2,
+        "min_confidence": 0.85,
+        "allow_far": true
+      },
+      "aj": 62.38406082843381
+    },
+    {
+      "settings": {
+        "source": "sam",
+        "max_cycle_error": 3,
+        "max_near_distance": 4,
+        "min_confidence": 0.75,
+        "allow_far": false
+      },
+      "aj": 62.00212418268466
+    },
+    {
+      "settings": {
+        "source": "sam",
+        "max_cycle_error": 3,
+        "max_near_distance": 4,
+        "min_confidence": 0.75,
+        "allow_far": true
+      },
+      "aj": 62.18813698836486
+    },
+    {
+      "settings": {
+        "source": "sam",
+        "max_cycle_error": 3,
+        "max_near_distance": 4,
+        "min_confidence": 0.85,
+        "allow_far": false
+      },
+      "aj": 62.00458539298482
+    },
+    {
+      "settings": {
+        "source": "sam",
+        "max_cycle_error": 3,
+        "max_near_distance": 4,
+        "min_confidence": 0.85,
+        "allow_far": true
+      },
+      "aj": 62.19059819866503
+    },
+    {
+      "settings": {
+        "source": "sam",
+        "max_cycle_error": 5,
+        "max_near_distance": 2,
+        "min_confidence": 0.75,
+        "allow_far": false
+      },
+      "aj": 62.19770707862542
+    },
+    {
+      "settings": {
+        "source": "sam",
+        "max_cycle_error": 5,
+        "max_near_distance": 2,
+        "min_confidence": 0.75,
+        "allow_far": true
+      },
+      "aj": 62.360999864966914
+    },
+    {
+      "settings": {
+        "source": "sam",
+        "max_cycle_error": 5,
+        "max_near_distance": 2,
+        "min_confidence": 0.85,
+        "allow_far": false
+      },
+      "aj": 62.19770707862542
+    },
+    {
+      "settings": {
+        "source": "sam",
+        "max_cycle_error": 5,
+        "max_near_distance": 2,
+        "min_confidence": 0.85,
+        "allow_far": true
+      },
+      "aj": 62.360999864966914
+    },
+    {
+      "settings": {
+        "source": "sam",
+        "max_cycle_error": 5,
+        "max_near_distance": 4,
+        "min_confidence": 0.75,
+        "allow_far": false
+      },
+      "aj": 61.99694624084968
+    },
+    {
+      "settings": {
+        "source": "sam",
+        "max_cycle_error": 5,
+        "max_near_distance": 4,
+        "min_confidence": 0.75,
+        "allow_far": true
+      },
+      "aj": 62.15996057512563
+    },
+    {
+      "settings": {
+        "source": "sam",
+        "max_cycle_error": 5,
+        "max_near_distance": 4,
+        "min_confidence": 0.85,
+        "allow_far": false
+      },
+      "aj": 61.99940745114986
+    },
+    {
+      "settings": {
+        "source": "sam",
+        "max_cycle_error": 5,
+        "max_near_distance": 4,
+        "min_confidence": 0.85,
+        "allow_far": true
+      },
+      "aj": 62.16242178542579
+    },
+    {
+      "settings": {
+        "source": "sam",
+        "max_cycle_error": 8,
+        "max_near_distance": 2,
+        "min_confidence": 0.75,
+        "allow_far": false
+      },
+      "aj": 62.19770707862542
+    },
+    {
+      "settings": {
+        "source": "sam",
+        "max_cycle_error": 8,
+        "max_near_distance": 2,
+        "min_confidence": 0.75,
+        "allow_far": true
+      },
+      "aj": 62.360999864966914
+    },
+    {
+      "settings": {
+        "source": "sam",
+        "max_cycle_error": 8,
+        "max_near_distance": 2,
+        "min_confidence": 0.85,
+        "allow_far": false
+      },
+      "aj": 62.19770707862542
+    },
+    {
+      "settings": {
+        "source": "sam",
+        "max_cycle_error": 8,
+        "max_near_distance": 2,
+        "min_confidence": 0.85,
+        "allow_far": true
+      },
+      "aj": 62.360999864966914
+    },
+    {
+      "settings": {
+        "source": "sam",
+        "max_cycle_error": 8,
+        "max_near_distance": 4,
+        "min_confidence": 0.75,
+        "allow_far": false
+      },
+      "aj": 61.99694624084968
+    },
+    {
+      "settings": {
+        "source": "sam",
+        "max_cycle_error": 8,
+        "max_near_distance": 4,
+        "min_confidence": 0.75,
+        "allow_far": true
+      },
+      "aj": 62.15996057512563
+    },
+    {
+      "settings": {
+        "source": "sam",
+        "max_cycle_error": 8,
+        "max_near_distance": 4,
+        "min_confidence": 0.85,
+        "allow_far": false
+      },
+      "aj": 61.99940745114986
+    },
+    {
+      "settings": {
+        "source": "sam",
+        "max_cycle_error": 8,
+        "max_near_distance": 4,
+        "min_confidence": 0.85,
+        "allow_far": true
+      },
+      "aj": 62.16242178542579
+    },
+    {
+      "settings": {
+        "source": "sam_fill",
+        "max_cycle_error": 3,
+        "max_near_distance": 2,
+        "min_confidence": 0.75,
+        "allow_far": false
+      },
+      "aj": 62.23340672599493
+    },
+    {
+      "settings": {
+        "source": "sam_fill",
+        "max_cycle_error": 3,
+        "max_near_distance": 2,
+        "min_confidence": 0.75,
+        "allow_far": true
+      },
+      "aj": 62.475424978804284
+    },
+    {
+      "settings": {
+        "source": "sam_fill",
+        "max_cycle_error": 3,
+        "max_near_distance": 2,
+        "min_confidence": 0.85,
+        "allow_far": false
+      },
+      "aj": 62.23340672599493
+    },
+    {
+      "settings": {
+        "source": "sam_fill",
+        "max_cycle_error": 3,
+        "max_near_distance": 2,
+        "min_confidence": 0.85,
+        "allow_far": true
+      },
+      "aj": 62.475424978804284
+    },
+    {
+      "settings": {
+        "source": "sam_fill",
+        "max_cycle_error": 3,
+        "max_near_distance": 4,
+        "min_confidence": 0.75,
+        "allow_far": false
+      },
+      "aj": 62.0727611079119
+    },
+    {
+      "settings": {
+        "source": "sam_fill",
+        "max_cycle_error": 3,
+        "max_near_distance": 4,
+        "min_confidence": 0.75,
+        "allow_far": true
+      },
+      "aj": 62.31418794905961
+    },
+    {
+      "settings": {
+        "source": "sam_fill",
+        "max_cycle_error": 3,
+        "max_near_distance": 4,
+        "min_confidence": 0.85,
+        "allow_far": false
+      },
+      "aj": 62.075223346286535
+    },
+    {
+      "settings": {
+        "source": "sam_fill",
+        "max_cycle_error": 3,
+        "max_near_distance": 4,
+        "min_confidence": 0.85,
+        "allow_far": true
+      },
+      "aj": 62.31665121550871
+    },
+    {
+      "settings": {
+        "source": "sam_fill",
+        "max_cycle_error": 5,
+        "max_near_distance": 2,
+        "min_confidence": 0.75,
+        "allow_far": false
+      },
+      "aj": 62.23340672599493
+    },
+    {
+      "settings": {
+        "source": "sam_fill",
+        "max_cycle_error": 5,
+        "max_near_distance": 2,
+        "min_confidence": 0.75,
+        "allow_far": true
+      },
+      "aj": 62.44738792123383
+    },
+    {
+      "settings": {
+        "source": "sam_fill",
+        "max_cycle_error": 5,
+        "max_near_distance": 2,
+        "min_confidence": 0.85,
+        "allow_far": false
+      },
+      "aj": 62.23340672599493
+    },
+    {
+      "settings": {
+        "source": "sam_fill",
+        "max_cycle_error": 5,
+        "max_near_distance": 2,
+        "min_confidence": 0.85,
+        "allow_far": true
+      },
+      "aj": 62.44738792123383
+    },
+    {
+      "settings": {
+        "source": "sam_fill",
+        "max_cycle_error": 5,
+        "max_near_distance": 4,
+        "min_confidence": 0.75,
+        "allow_far": false
+      },
+      "aj": 62.06758012966953
+    },
+    {
+      "settings": {
+        "source": "sam_fill",
+        "max_cycle_error": 5,
+        "max_near_distance": 4,
+        "min_confidence": 0.75,
+        "allow_far": true
+      },
+      "aj": 62.28103244411039
+    },
+    {
+      "settings": {
+        "source": "sam_fill",
+        "max_cycle_error": 5,
+        "max_near_distance": 4,
+        "min_confidence": 0.85,
+        "allow_far": false
+      },
+      "aj": 62.07004236804418
+    },
+    {
+      "settings": {
+        "source": "sam_fill",
+        "max_cycle_error": 5,
+        "max_near_distance": 4,
+        "min_confidence": 0.85,
+        "allow_far": true
+      },
+      "aj": 62.283495710559514
+    },
+    {
+      "settings": {
+        "source": "sam_fill",
+        "max_cycle_error": 8,
+        "max_near_distance": 2,
+        "min_confidence": 0.75,
+        "allow_far": false
+      },
+      "aj": 62.23340672599493
+    },
+    {
+      "settings": {
+        "source": "sam_fill",
+        "max_cycle_error": 8,
+        "max_near_distance": 2,
+        "min_confidence": 0.75,
+        "allow_far": true
+      },
+      "aj": 62.44738792123383
+    },
+    {
+      "settings": {
+        "source": "sam_fill",
+        "max_cycle_error": 8,
+        "max_near_distance": 2,
+        "min_confidence": 0.85,
+        "allow_far": false
+      },
+      "aj": 62.23340672599493
+    },
+    {
+      "settings": {
+        "source": "sam_fill",
+        "max_cycle_error": 8,
+        "max_near_distance": 2,
+        "min_confidence": 0.85,
+        "allow_far": true
+      },
+      "aj": 62.44738792123383
+    },
+    {
+      "settings": {
+        "source": "sam_fill",
+        "max_cycle_error": 8,
+        "max_near_distance": 4,
+        "min_confidence": 0.75,
+        "allow_far": false
+      },
+      "aj": 62.06758012966953
+    },
+    {
+      "settings": {
+        "source": "sam_fill",
+        "max_cycle_error": 8,
+        "max_near_distance": 4,
+        "min_confidence": 0.75,
+        "allow_far": true
+      },
+      "aj": 62.28103244411039
+    },
+    {
+      "settings": {
+        "source": "sam_fill",
+        "max_cycle_error": 8,
+        "max_near_distance": 4,
+        "min_confidence": 0.85,
+        "allow_far": false
+      },
+      "aj": 62.07004236804418
+    },
+    {
+      "settings": {
+        "source": "sam_fill",
+        "max_cycle_error": 8,
+        "max_near_distance": 4,
+        "min_confidence": 0.85,
+        "allow_far": true
+      },
+      "aj": 62.283495710559514
+    }
+  ]
+}

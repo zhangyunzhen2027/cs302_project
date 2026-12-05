@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$root"
+python_bin="${PYTHON:-python}"
+output="${1:-runs/replay}"
+mkdir -p "$output"
+
+common=(
+  --input data/replay/baseline
+  --candidates data/replay/candidates
+  --masks data/replay/masks
+  --config "$output/calibration.json"
+)
+"$python_bin" cs302_verified_recovery.py calibrate "${common[@]}" --clips data/splits/recovery-pilot-clips.txt
+"$python_bin" cs302_verified_recovery.py score "${common[@]}" --clips data/splits/recovery-check-clips.txt \
+  --selective-config results/selective-recovery-calibration.json --out "$output/check.json"
