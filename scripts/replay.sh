@@ -16,3 +16,6 @@ common=(
 "$python_bin" cs302_verified_recovery.py calibrate "${common[@]}" --clips data/splits/recovery-pilot-clips.txt
 "$python_bin" cs302_verified_recovery.py score "${common[@]}" --clips data/splits/recovery-check-clips.txt \
   --selective-config results/selective-recovery-calibration.json --out "$output/check.json"
+
+"$python_bin" -m scripts.score_pips --input data/replay/baseline --predictions data/replay/pips \
+  --clips data/splits/recovery-check-clips.txt --out "$output/pips.json"

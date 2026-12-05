@@ -26,7 +26,7 @@ Earlier variants use their recorded visibility policies. [Single-candidate repor
 
 ### Matched-threshold variants
 
-On this split, CoTracker3 scored 63.536 AJ at the earlier project cutoff of 0.60 and 64.801 AJ at the calibrated cutoff of 0.75. The main comparison evaluates recovery against the latter baseline under the same visibility cutoff. [Threshold comparison data](../data/plot-data/aj-ablation.csv)
+On this split, CoTracker3 scored 63.536 AJ at the earlier project cutoff of 0.60 and 64.801 AJ at the calibrated cutoff of 0.75. The two CoTracker3 rows in the main comparison use the calibrated cutoff, selected on the eight-video simulation validation split. Candidate search triggers after at least three consecutive frames below 0.60. PIPs uses the evaluator default and is rescored from its cached predictions with the same query points and annotation arrays as the recovery run. [Threshold comparison data](../data/plot-data/aj-ablation.csv)
 
 | Method | AJ ↑ | δ avg ↑ | OA ↑ | Reappearance δ avg ↑ |
 | --- | ---: | ---: | ---: | ---: |
