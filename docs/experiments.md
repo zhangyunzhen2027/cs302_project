@@ -4,7 +4,20 @@ The earlier recovery experiments use the same 20 videos as the [main comparison]
 
 ## Main consensus evaluation protocol
 
-The main method uses the original RoboTrack visibility decision at 0.60 for the single trackers and the pooled confidence. Its radius and model priors were selected by comparing nine spatial configurations on the 13 pilot videos. The temporal switch penalty was also tried on the pilot and the best pilot result came from the spatial rule. The 20-video comparison uses the selected spatial rule. The prior 265-video experiments below motivated which model set to test. [Pilot grid](../results/consensus-calibration.json) · [Per-video scores](../results/consensus-check.json)
+The final method uses the original RoboTrack visibility decision at 0.60 for the single trackers and the pooled confidence. Its radius and model priors were selected by comparing nine spatial configurations on the 13 pilot videos. The temporal switch penalty was also tried on the pilot and the best pilot result came from the spatial rule. The 20-video comparison uses the selected spatial rule. The prior 265-video experiments below motivated which model set to test. [Pilot grid](../results/consensus-calibration.json) · [Per-video scores](../results/consensus-check.json)
+
+## Image evidence for tracker confidence
+
+The settings for each row were selected on the same 13 pilot videos. The 20-video comparison keeps the spatial rule fixed. Relative DINOv2 cosine similarity and signed SAM object support adjust each track's weight in both the location vote and the visibility average. A missing SAM region contributes zero. The final rule enables the additional weights on disagreements of eight normalized pixels or more.
+
+| Evidence for consensus | AJ ↑ | OA ↑ |
+| --- | ---: | ---: |
+| Spatial only | 69.049 | 91.380 |
+| DINOv2 only | 69.128 | 91.410 |
+| SAM only | 69.170 | 91.478 |
+| **DINOv2 and SAM** | 69.244 | 91.504 |
+
+In a diagnostic restricted to 2,915 annotated visible point-frames where the trackers differ by at least four pixels and only some candidates are within four pixels of the target, the highest tracker confidence picks a correct candidate in 2,307 cases. The highest DINOv2 similarity picks a correct candidate in 1,764 cases. SAM supports at least one candidate in 704 of these cases. This comparison isolates candidate ranking on ambiguous visible frames. [Pilot settings](../results/appearance-consensus-calibration.json) · [Per-video evaluation](../results/appearance-consensus-check.json) · [Diagnostic counts](../results/appearance-consensus-diagnostics.json)
 
 ## Recovery ablations
 

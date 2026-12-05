@@ -5,6 +5,7 @@
 | Path | Contents |
 | --- | --- |
 | [splits/](splits/) | The fixed 13 pilot and 20 evaluation clip IDs, the earlier SAM pilot list, and the 24 training and 8 validation simulation clip IDs |
+| [replay/appearance/](replay/appearance/) | Cached DINOv2 cosine similarities and SAM region support for the three trackers on 33 clips |
 | [replay/consensus/](replay/consensus/) | The three main tracker predictions and benchmark annotations for all 33 project clips |
 | [replay/baseline/](replay/baseline/) | CoTracker3 tracks and confidence, resized annotation arrays, and query frame indices for all 33 project clips |
 | [replay/candidates/](replay/candidates/) | DINOv2 proposal coordinates, reverse-cost information, and CoTracker3 trajectories for the selected candidates |
@@ -17,6 +18,7 @@ Use `numpy.load(path, allow_pickle=False)` to read the numeric archives. The con
 
 | Archive | Main fields |
 | --- | --- |
+| Image evidence | `appearance` and `sam_support` have shape `[3, T, N]` in consensus tracker order. SAM support is +1 inside, −1 outside and 0 when unavailable. |
 | Consensus | `models` lists the trackers, `tracks` has shape `[3, T, N, 2]`, and `confidence` has shape `[3, T, N]`. Labels use `gt`, `visible` and `query_frames`. |
 | Baseline | `base` and `gt` have shape `[T, N, 2]. `vis` and `visible` have shape `[T, N]. `query_frames` has shape `[N] |
 | Offline CoTracker3 and PIPs | `tracks` has shape `[T, N, 2]` and `visibility_prob` has shape `[T, N]` |

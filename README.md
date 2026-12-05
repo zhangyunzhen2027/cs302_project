@@ -1,10 +1,10 @@
-# Multi-tracker Consensus on RoboTrack-Bench
+# Confidence-weighted Tracker Consensus on RoboTrack-Bench
 
 **CS302 course project · Xintong Zhang and Yunzhen Zhang**
 
-Our offline method tracks the same query with CoTracker3, RoboTracker and RoboTracker-Warp. At each frame, it picks the location with the strongest confidence-weighted spatial support and averages the predictions near that location.
+Our offline method tracks the same query with CoTracker3, RoboTracker and RoboTracker-Warp. When the tracks disagree, DINOv2 checks their appearance against the query and SAM supplies object-region evidence. The method uses these cues to weight the spatial votes and pooled visibility confidence.
 
-**69.049 AJ** on 20 RoboTrack-Bench videos, **+5.513 points over CoTracker3** and **+1.843 over RoboTracker-Warp**, the strongest single model in the comparison.
+**69.244 AJ** on 20 RoboTrack-Bench videos, **+5.708 points over CoTracker3**, **+2.038 over RoboTracker-Warp**, and **+0.195 over spatial consensus alone**.
 
 [Results and presentation figures](#results-and-presentation-figures) · [CPU replay](#quick-cpu-replay) · [GPU reproduction](#full-gpu-reproduction-from-video) · [Experiment appendix](docs/experiments.md) · [Data and attribution](data/README.md)
 
@@ -22,21 +22,29 @@ All rows use the same 20 RoboTrack-Bench videos, query frames and annotation set
 | CoTracker3 | 63.536 | 77.737 | 89.011 | 59.286 |
 | RoboTracker | 65.318 | 79.142 | 88.717 | 61.905 |
 | RoboTracker-Warp | 67.206 | 78.779 | 90.905 | 69.762 |
-| **Three-tracker consensus** | **69.049** | 81.417 | 91.380 | 70.476 |
+| Three-tracker spatial consensus | 69.049 | 81.417 | 91.380 | 70.476 |
+| **Consensus with DINOv2 and SAM** | **69.244** | 81.468 | 91.504 | 70.476 |
 
-The three-tracker method uses three inference passes, including the more expensive dense Warp model. The individual baselines and the combined method are scored on the same queries. [Consensus and single-tracker scores by video](results/consensus-check.json) · [PIPs scores by video](results/pips-check.json)
+Image evidence raises visibility accuracy from 91.380% to 91.504%. It improves AJ on six videos, ties on 12 and declines on two. The method uses three tracker passes plus DINOv2 features and SAM object regions. [Image-evidence results](results/appearance-consensus-check.json) · [Consensus and single-tracker scores](results/consensus-check.json) · [PIPs scores](results/pips-check.json)
+
+### Confidence evidence
+
+![AJ and visibility accuracy changes when using appearance and masks](figures/confidence-evidence.png)
+
+[Evidence controls and rank diagnostic](docs/experiments.md#image-evidence-for-tracker-confidence)
 
 ### Metric curves
 
 The top panels show Jaccard and position accuracy at each pixel tolerance. The lower panels show the change against CoTracker3.
 
-![Pixel-tolerance curves for CoTracker3 and the three-tracker consensus](figures/tolerance-curves.png)
+![Pixel-tolerance curves for CoTracker3 and consensus with image evidence](figures/tolerance-curves.png)
 
 ![AJ changes against CoTracker3 across the 20 videos](figures/paired-aj.png)
 
 | Figure | PNG for slides | Editable SVG | Underlying values |
 | --- | --- | --- | --- |
-| Algorithm overview | [PNG](figures/consensus-pipeline.png) | [SVG](figures/consensus-pipeline.svg) | [Implementation](cs302_trajectory_consensus.py) |
+| Algorithm overview | [PNG](figures/consensus-pipeline.png) | [SVG](figures/consensus-pipeline.svg) | [Implementation](cs302_appearance_consensus.py) |
+| Confidence evidence | [PNG](figures/confidence-evidence.png) | [SVG](figures/confidence-evidence.svg) | [CSV](data/plot-data/confidence-evidence.csv) |
 | Pixel-tolerance curves | [PNG](figures/tolerance-curves.png) | [SVG](figures/tolerance-curves.svg) | [CSV](data/plot-data/tolerance-curves.csv) |
 | Per-video AJ changes | [PNG](figures/paired-aj.png) | [SVG](figures/paired-aj.svg) | [CSV](data/plot-data/paired-aj.csv) |
 
@@ -44,11 +52,11 @@ Regenerate the figures and CSVs with `python scripts/make_figures.py`. The earli
 
 ## Method
 
-1. **Track the same query.** Run the three frozen trackers and transform all predictions to the benchmark coordinate system.
-2. **Measure spatial support.** Treat each prediction as a candidate. Weight its neighboring predictions by model confidence and distance from the candidate.
-3. **Pick a consensus location.** Select the candidate with the highest support and average nearby coordinates with the same spatial weights. Pool the trackers' visibility confidences separately.
+1. **Track the same query.** Run three frozen trackers and transform their predictions into the same coordinate system.
+2. **Check image evidence on disagreements.** Compare the DINOv2 feature at each predicted position to the query feature. Sample the SAM region near the prediction when a valid mask is available.
+3. **Reweight and fuse.** Use relative appearance similarity and region support to adjust each tracker’s vote. Select the location with strongest spatial support, average neighboring coordinates and pool visibility confidence with the same image-evidence weights.
 
-The pilot selects a spatial scale of two normalized pixels and model priors of 4:2:1 in the order RoboTracker-Warp, RoboTracker and CoTracker3. The selected rule is fixed before scoring the 20 evaluation clips. [Pilot grid](results/consensus-calibration.json)
+The spatial rule uses a scale of two normalized pixels and priors of 4:2:1 for RoboTracker-Warp, RoboTracker and CoTracker3. The image rule activates when any pair of tracks is at least eight normalized pixels apart. Both rules were selected on the 13 pilot clips. [Spatial grid](results/consensus-calibration.json) · [Image-evidence grid](results/appearance-consensus-calibration.json)
 
 ## Environment setup
 
@@ -82,13 +90,13 @@ python -m pip install -e vendor/robotrack
 
 ## Quick CPU replay
 
-The repository includes numerical predictions and annotations for the 13 pilot and 20 evaluation clips. The replay selects the consensus rule and scores it without downloading videos or model weights.
+The repository includes numerical predictions, image-evidence scores and annotations for the 13 pilot and 20 evaluation clips. The replay selects the spatial and image-evidence rules and scores them without downloading videos or model weights.
 
 ```bash
 bash scripts/replay.sh
 ```
 
-The main outputs are `runs/replay/consensus-calibration.json`, `runs/replay/consensus-check.json` and `runs/replay/pips.json`. The script also reproduces the earlier recovery reports. [Replay formats and attribution](data/README.md)
+The main outputs are `runs/replay/appearance-consensus-check.json` and `runs/replay/appearance-consensus-diagnostics.json`. The spatial control is in `runs/replay/consensus-check.json`. The script also reproduces the earlier recovery reports. [Replay formats and attribution](data/README.md)
 
 ## Full GPU reproduction from video
 
@@ -141,6 +149,37 @@ python cs302_trajectory_consensus.py score --cache "$RUN/cache" \
   --clips data/splits/recovery-check-clips.txt --config "$RUN/config.json" --out "$RUN/check.json"
 ```
 
+### Generate DINOv2 and SAM evidence
+
+From the main environment, download the frozen image models, then prepare sampled SAM regions from the existing CoTracker3 predictions. The feature extractor evaluates the three tracks at the same query and frame indices.
+
+```bash
+git clone https://github.com/facebookresearch/sam2.git vendor/sam2
+git -C vendor/sam2 checkout 2b90b9f5ceec907a1c18123530e92e794ad901a4
+hf download facebook/dinov2-small config.json model.safetensors \
+  --revision ed25f3a31f01632728cabb09d1542f84ab7b0056 --local-dir models/dinov2-small
+hf download facebook/sam2.1-hiera-tiny sam2.1_hiera_tiny.pt \
+  --revision de431c4043854a71d8101e17995dfe596bf101a5 --local-dir models/sam2
+
+printf '%s\n' "${clip_ids[@]}" > "$RUN/clip-ids.txt"
+python cs302_robotrack.py prepare --data-root "$DATA" --cache "$RUN/base" \
+  --clips "$RUN/clip-ids.txt" --base-predictions "$PRED/pred_cotracker3_online" \
+  --dino models/dinov2-small
+python cs302_multi_recovery.py prepare-masks --input "$RUN/base" --clips "$RUN/clip-ids.txt" \
+  --data-root "$DATA" --mask-cache "$RUN/masks" --sam-repo vendor/sam2 \
+  --sam-checkpoint models/sam2/sam2.1_hiera_tiny.pt
+python cs302_appearance_consensus.py prepare --cache "$RUN/cache" --clips "$RUN/clip-ids.txt" \
+  --data-root "$DATA" --dino models/dinov2-small --masks "$RUN/masks" --output "$RUN/appearance"
+
+python cs302_appearance_consensus.py calibrate --cache "$RUN/cache" --evidence "$RUN/appearance" \
+  --clips data/splits/recovery-pilot-clips.txt --spatial-config "$RUN/config.json" \
+  --config "$RUN/appearance-config.json"
+python cs302_appearance_consensus.py score --cache "$RUN/cache" --evidence "$RUN/appearance" \
+  --clips data/splits/recovery-check-clips.txt --spatial-config "$RUN/config.json" \
+  --config "$RUN/appearance-config.json" --out "$RUN/appearance-check.json" \
+  --diagnostics "$RUN/appearance-diagnostics.json"
+```
+
 ### Reproduce the PIPs baseline
 
 ```bash
@@ -156,7 +195,7 @@ python -m scripts.score_pips --input data/replay/baseline --predictions "$RUN/pi
 
 ## Training and calibration
 
-All three pretrained trackers remain frozen. Calibration runs a nine-setting grid on the 13 pilot clips. Evaluation uses 20 clips distinct from the pilot. The experiment appendix documents the evaluation rule and the earlier learned heads, including their synthetic training data and commands. [Calibration grid](results/consensus-calibration.json) · [Experiment protocols](docs/experiments.md#main-consensus-evaluation-protocol)
+The trackers and image encoders remain frozen. The nine-setting spatial grid is followed by calibration of the image weights and disagreement rule on the same 13 pilot clips. Evaluation uses 20 clips distinct from the pilot. The experiment appendix documents the evaluation rule and the earlier learned heads, including their synthetic training data and commands. [Calibration grid](results/consensus-calibration.json) · [Experiment protocols](docs/experiments.md#main-consensus-evaluation-protocol)
 
 ## Data and source attribution
 

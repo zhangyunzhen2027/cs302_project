@@ -30,3 +30,13 @@ consensus=(
 "$python_bin" cs302_trajectory_consensus.py calibrate "${consensus[@]}" --clips data/splits/recovery-pilot-clips.txt
 "$python_bin" cs302_trajectory_consensus.py score "${consensus[@]}" --clips data/splits/recovery-check-clips.txt \
   --out "$output/consensus-check.json"
+
+appearance=(
+  --cache data/replay/consensus
+  --evidence data/replay/appearance
+  --spatial-config "$output/consensus-calibration.json"
+  --config "$output/appearance-consensus-calibration.json"
+)
+"$python_bin" cs302_appearance_consensus.py calibrate "${appearance[@]}" --clips data/splits/recovery-pilot-clips.txt
+"$python_bin" cs302_appearance_consensus.py score "${appearance[@]}" --clips data/splits/recovery-check-clips.txt \
+  --out "$output/appearance-consensus-check.json" --diagnostics "$output/appearance-consensus-diagnostics.json"

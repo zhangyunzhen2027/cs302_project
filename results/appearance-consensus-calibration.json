@@ -1,0 +1,1071 @@
+{
+  "settings": {
+    "spatial_only": {
+      "appearance_weight": 0,
+      "mask_weight": 0,
+      "disagreement": 4,
+      "reweight_visibility": false
+    },
+    "dino_only": {
+      "appearance_weight": 1,
+      "mask_weight": 0,
+      "disagreement": 8,
+      "reweight_visibility": true
+    },
+    "sam_only": {
+      "appearance_weight": 0,
+      "mask_weight": 0.6,
+      "disagreement": 2,
+      "reweight_visibility": true
+    },
+    "dino_and_sam": {
+      "appearance_weight": 1,
+      "mask_weight": 0.6,
+      "disagreement": 8,
+      "reweight_visibility": true
+    }
+  },
+  "pilot_aj": {
+    "spatial_only": 70.41885352532948,
+    "dino_only": 70.61418679090488,
+    "sam_only": 70.6462052894001,
+    "dino_and_sam": 70.80719478954879
+  },
+  "grid": [
+    {
+      "settings": {
+        "appearance_weight": 1,
+        "mask_weight": 0.6,
+        "disagreement": 8,
+        "reweight_visibility": true
+      },
+      "pilot_aj": 70.80719478954879
+    },
+    {
+      "settings": {
+        "appearance_weight": 1,
+        "mask_weight": 0.6,
+        "disagreement": 4,
+        "reweight_visibility": true
+      },
+      "pilot_aj": 70.80692537849718
+    },
+    {
+      "settings": {
+        "appearance_weight": 1,
+        "mask_weight": 0.6,
+        "disagreement": 2,
+        "reweight_visibility": true
+      },
+      "pilot_aj": 70.80240095836898
+    },
+    {
+      "settings": {
+        "appearance_weight": 1,
+        "mask_weight": 0.35,
+        "disagreement": 8,
+        "reweight_visibility": true
+      },
+      "pilot_aj": 70.79516197863038
+    },
+    {
+      "settings": {
+        "appearance_weight": 1,
+        "mask_weight": 0.35,
+        "disagreement": 4,
+        "reweight_visibility": true
+      },
+      "pilot_aj": 70.79490335949981
+    },
+    {
+      "settings": {
+        "appearance_weight": 1,
+        "mask_weight": 0.35,
+        "disagreement": 2,
+        "reweight_visibility": true
+      },
+      "pilot_aj": 70.79038025930208
+    },
+    {
+      "settings": {
+        "appearance_weight": 1,
+        "mask_weight": 0.15,
+        "disagreement": 8,
+        "reweight_visibility": true
+      },
+      "pilot_aj": 70.7149314759553
+    },
+    {
+      "settings": {
+        "appearance_weight": 1,
+        "mask_weight": 0.15,
+        "disagreement": 4,
+        "reweight_visibility": true
+      },
+      "pilot_aj": 70.71475546089385
+    },
+    {
+      "settings": {
+        "appearance_weight": 1,
+        "mask_weight": 0.15,
+        "disagreement": 2,
+        "reweight_visibility": true
+      },
+      "pilot_aj": 70.7088947741629
+    },
+    {
+      "settings": {
+        "appearance_weight": 2,
+        "mask_weight": 0.6,
+        "disagreement": 8,
+        "reweight_visibility": true
+      },
+      "pilot_aj": 70.69791091809083
+    },
+    {
+      "settings": {
+        "appearance_weight": 2,
+        "mask_weight": 0.35,
+        "disagreement": 8,
+        "reweight_visibility": true
+      },
+      "pilot_aj": 70.68448490052543
+    },
+    {
+      "settings": {
+        "appearance_weight": 2,
+        "mask_weight": 0.6,
+        "disagreement": 4,
+        "reweight_visibility": true
+      },
+      "pilot_aj": 70.6732442341677
+    },
+    {
+      "settings": {
+        "appearance_weight": 2,
+        "mask_weight": 0.6,
+        "disagreement": 2,
+        "reweight_visibility": true
+      },
+      "pilot_aj": 70.67119891912584
+    },
+    {
+      "settings": {
+        "appearance_weight": 2,
+        "mask_weight": 0.35,
+        "disagreement": 4,
+        "reweight_visibility": true
+      },
+      "pilot_aj": 70.65982804193762
+    },
+    {
+      "settings": {
+        "appearance_weight": 2,
+        "mask_weight": 0.35,
+        "disagreement": 2,
+        "reweight_visibility": true
+      },
+      "pilot_aj": 70.65778272689575
+    },
+    {
+      "settings": {
+        "appearance_weight": 0,
+        "mask_weight": 0.6,
+        "disagreement": 2,
+        "reweight_visibility": true
+      },
+      "pilot_aj": 70.6462052894001
+    },
+    {
+      "settings": {
+        "appearance_weight": 0,
+        "mask_weight": 0.6,
+        "disagreement": 4,
+        "reweight_visibility": true
+      },
+      "pilot_aj": 70.6448694122659
+    },
+    {
+      "settings": {
+        "appearance_weight": 0,
+        "mask_weight": 0.6,
+        "disagreement": 8,
+        "reweight_visibility": true
+      },
+      "pilot_aj": 70.63839928046824
+    },
+    {
+      "settings": {
+        "appearance_weight": 0,
+        "mask_weight": 0.35,
+        "disagreement": 2,
+        "reweight_visibility": true
+      },
+      "pilot_aj": 70.62842909121888
+    },
+    {
+      "settings": {
+        "appearance_weight": 0,
+        "mask_weight": 0.35,
+        "disagreement": 4,
+        "reweight_visibility": true
+      },
+      "pilot_aj": 70.62709321408468
+    },
+    {
+      "settings": {
+        "appearance_weight": 0,
+        "mask_weight": 0.35,
+        "disagreement": 8,
+        "reweight_visibility": true
+      },
+      "pilot_aj": 70.62709321408468
+    },
+    {
+      "settings": {
+        "appearance_weight": 1,
+        "mask_weight": 0,
+        "disagreement": 8,
+        "reweight_visibility": true
+      },
+      "pilot_aj": 70.61418679090488
+    },
+    {
+      "settings": {
+        "appearance_weight": 1,
+        "mask_weight": 0,
+        "disagreement": 4,
+        "reweight_visibility": true
+      },
+      "pilot_aj": 70.61406454468731
+    },
+    {
+      "settings": {
+        "appearance_weight": 1,
+        "mask_weight": 0,
+        "disagreement": 2,
+        "reweight_visibility": true
+      },
+      "pilot_aj": 70.60820385795635
+    },
+    {
+      "settings": {
+        "appearance_weight": 2,
+        "mask_weight": 0.15,
+        "disagreement": 8,
+        "reweight_visibility": true
+      },
+      "pilot_aj": 70.60467627981791
+    },
+    {
+      "settings": {
+        "appearance_weight": 4,
+        "mask_weight": 0.6,
+        "disagreement": 8,
+        "reweight_visibility": true
+      },
+      "pilot_aj": 70.58522961579615
+    },
+    {
+      "settings": {
+        "appearance_weight": 2,
+        "mask_weight": 0.15,
+        "disagreement": 4,
+        "reweight_visibility": true
+      },
+      "pilot_aj": 70.58009967320967
+    },
+    {
+      "settings": {
+        "appearance_weight": 2,
+        "mask_weight": 0.15,
+        "disagreement": 2,
+        "reweight_visibility": true
+      },
+      "pilot_aj": 70.5767199994811
+    },
+    {
+      "settings": {
+        "appearance_weight": 2,
+        "mask_weight": 0,
+        "disagreement": 8,
+        "reweight_visibility": false
+      },
+      "pilot_aj": 70.5727547651491
+    },
+    {
+      "settings": {
+        "appearance_weight": 2,
+        "mask_weight": 0.15,
+        "disagreement": 8,
+        "reweight_visibility": false
+      },
+      "pilot_aj": 70.5727547651491
+    },
+    {
+      "settings": {
+        "appearance_weight": 2,
+        "mask_weight": 0.35,
+        "disagreement": 8,
+        "reweight_visibility": false
+      },
+      "pilot_aj": 70.5727547651491
+    },
+    {
+      "settings": {
+        "appearance_weight": 2,
+        "mask_weight": 0.6,
+        "disagreement": 8,
+        "reweight_visibility": false
+      },
+      "pilot_aj": 70.5727547651491
+    },
+    {
+      "settings": {
+        "appearance_weight": 4,
+        "mask_weight": 0.35,
+        "disagreement": 8,
+        "reweight_visibility": true
+      },
+      "pilot_aj": 70.57168853006525
+    },
+    {
+      "settings": {
+        "appearance_weight": 4,
+        "mask_weight": 0,
+        "disagreement": 8,
+        "reweight_visibility": false
+      },
+      "pilot_aj": 70.57165038594965
+    },
+    {
+      "settings": {
+        "appearance_weight": 4,
+        "mask_weight": 0.15,
+        "disagreement": 8,
+        "reweight_visibility": false
+      },
+      "pilot_aj": 70.57165038594965
+    },
+    {
+      "settings": {
+        "appearance_weight": 4,
+        "mask_weight": 0.35,
+        "disagreement": 8,
+        "reweight_visibility": false
+      },
+      "pilot_aj": 70.57165038594965
+    },
+    {
+      "settings": {
+        "appearance_weight": 4,
+        "mask_weight": 0.6,
+        "disagreement": 8,
+        "reweight_visibility": false
+      },
+      "pilot_aj": 70.57165038594965
+    },
+    {
+      "settings": {
+        "appearance_weight": 8,
+        "mask_weight": 0,
+        "disagreement": 8,
+        "reweight_visibility": false
+      },
+      "pilot_aj": 70.57137925554814
+    },
+    {
+      "settings": {
+        "appearance_weight": 8,
+        "mask_weight": 0.15,
+        "disagreement": 8,
+        "reweight_visibility": false
+      },
+      "pilot_aj": 70.57137925554814
+    },
+    {
+      "settings": {
+        "appearance_weight": 8,
+        "mask_weight": 0.35,
+        "disagreement": 8,
+        "reweight_visibility": false
+      },
+      "pilot_aj": 70.57137925554814
+    },
+    {
+      "settings": {
+        "appearance_weight": 8,
+        "mask_weight": 0.6,
+        "disagreement": 8,
+        "reweight_visibility": false
+      },
+      "pilot_aj": 70.57137925554814
+    },
+    {
+      "settings": {
+        "appearance_weight": 2,
+        "mask_weight": 0,
+        "disagreement": 4,
+        "reweight_visibility": false
+      },
+      "pilot_aj": 70.5468844194461
+    },
+    {
+      "settings": {
+        "appearance_weight": 2,
+        "mask_weight": 0.15,
+        "disagreement": 4,
+        "reweight_visibility": false
+      },
+      "pilot_aj": 70.5468844194461
+    },
+    {
+      "settings": {
+        "appearance_weight": 2,
+        "mask_weight": 0.35,
+        "disagreement": 4,
+        "reweight_visibility": false
+      },
+      "pilot_aj": 70.5468844194461
+    },
+    {
+      "settings": {
+        "appearance_weight": 2,
+        "mask_weight": 0.6,
+        "disagreement": 4,
+        "reweight_visibility": false
+      },
+      "pilot_aj": 70.5468844194461
+    },
+    {
+      "settings": {
+        "appearance_weight": 0,
+        "mask_weight": 0.15,
+        "disagreement": 2,
+        "reweight_visibility": true
+      },
+      "pilot_aj": 70.54385231863793
+    },
+    {
+      "settings": {
+        "appearance_weight": 0,
+        "mask_weight": 0.15,
+        "disagreement": 4,
+        "reweight_visibility": true
+      },
+      "pilot_aj": 70.54385231863793
+    },
+    {
+      "settings": {
+        "appearance_weight": 0,
+        "mask_weight": 0.15,
+        "disagreement": 8,
+        "reweight_visibility": true
+      },
+      "pilot_aj": 70.54385231863793
+    },
+    {
+      "settings": {
+        "appearance_weight": 2,
+        "mask_weight": 0.35,
+        "disagreement": 2,
+        "reweight_visibility": false
+      },
+      "pilot_aj": 70.54152515345436
+    },
+    {
+      "settings": {
+        "appearance_weight": 2,
+        "mask_weight": 0.6,
+        "disagreement": 2,
+        "reweight_visibility": false
+      },
+      "pilot_aj": 70.54152515345436
+    },
+    {
+      "settings": {
+        "appearance_weight": 2,
+        "mask_weight": 0,
+        "disagreement": 2,
+        "reweight_visibility": false
+      },
+      "pilot_aj": 70.54018927632016
+    },
+    {
+      "settings": {
+        "appearance_weight": 2,
+        "mask_weight": 0.15,
+        "disagreement": 2,
+        "reweight_visibility": false
+      },
+      "pilot_aj": 70.54018927632016
+    },
+    {
+      "settings": {
+        "appearance_weight": 4,
+        "mask_weight": 0.15,
+        "disagreement": 8,
+        "reweight_visibility": true
+      },
+      "pilot_aj": 70.5159414161069
+    },
+    {
+      "settings": {
+        "appearance_weight": 1,
+        "mask_weight": 0,
+        "disagreement": 4,
+        "reweight_visibility": false
+      },
+      "pilot_aj": 70.51420443682551
+    },
+    {
+      "settings": {
+        "appearance_weight": 1,
+        "mask_weight": 0.15,
+        "disagreement": 4,
+        "reweight_visibility": false
+      },
+      "pilot_aj": 70.51420443682551
+    },
+    {
+      "settings": {
+        "appearance_weight": 1,
+        "mask_weight": 0.6,
+        "disagreement": 4,
+        "reweight_visibility": false
+      },
+      "pilot_aj": 70.51420443682551
+    },
+    {
+      "settings": {
+        "appearance_weight": 1,
+        "mask_weight": 0.35,
+        "disagreement": 4,
+        "reweight_visibility": false
+      },
+      "pilot_aj": 70.51291024498221
+    },
+    {
+      "settings": {
+        "appearance_weight": 2,
+        "mask_weight": 0,
+        "disagreement": 8,
+        "reweight_visibility": true
+      },
+      "pilot_aj": 70.51276624961721
+    },
+    {
+      "settings": {
+        "appearance_weight": 1,
+        "mask_weight": 0,
+        "disagreement": 8,
+        "reweight_visibility": false
+      },
+      "pilot_aj": 70.51147798115139
+    },
+    {
+      "settings": {
+        "appearance_weight": 1,
+        "mask_weight": 0.15,
+        "disagreement": 8,
+        "reweight_visibility": false
+      },
+      "pilot_aj": 70.51147798115139
+    },
+    {
+      "settings": {
+        "appearance_weight": 1,
+        "mask_weight": 0.6,
+        "disagreement": 8,
+        "reweight_visibility": false
+      },
+      "pilot_aj": 70.51147798115139
+    },
+    {
+      "settings": {
+        "appearance_weight": 1,
+        "mask_weight": 0.35,
+        "disagreement": 8,
+        "reweight_visibility": false
+      },
+      "pilot_aj": 70.5101851092386
+    },
+    {
+      "settings": {
+        "appearance_weight": 1,
+        "mask_weight": 0.6,
+        "disagreement": 2,
+        "reweight_visibility": false
+      },
+      "pilot_aj": 70.50968165041198
+    },
+    {
+      "settings": {
+        "appearance_weight": 1,
+        "mask_weight": 0.35,
+        "disagreement": 2,
+        "reweight_visibility": false
+      },
+      "pilot_aj": 70.50838877849915
+    },
+    {
+      "settings": {
+        "appearance_weight": 1,
+        "mask_weight": 0,
+        "disagreement": 2,
+        "reweight_visibility": false
+      },
+      "pilot_aj": 70.50834577327775
+    },
+    {
+      "settings": {
+        "appearance_weight": 1,
+        "mask_weight": 0.15,
+        "disagreement": 2,
+        "reweight_visibility": false
+      },
+      "pilot_aj": 70.50834577327775
+    },
+    {
+      "settings": {
+        "appearance_weight": 2,
+        "mask_weight": 0,
+        "disagreement": 4,
+        "reweight_visibility": true
+      },
+      "pilot_aj": 70.48824499114555
+    },
+    {
+      "settings": {
+        "appearance_weight": 2,
+        "mask_weight": 0,
+        "disagreement": 2,
+        "reweight_visibility": true
+      },
+      "pilot_aj": 70.48486531741696
+    },
+    {
+      "settings": {
+        "appearance_weight": 4,
+        "mask_weight": 0,
+        "disagreement": 4,
+        "reweight_visibility": false
+      },
+      "pilot_aj": 70.47832639135206
+    },
+    {
+      "settings": {
+        "appearance_weight": 4,
+        "mask_weight": 0.15,
+        "disagreement": 4,
+        "reweight_visibility": false
+      },
+      "pilot_aj": 70.47832639135206
+    },
+    {
+      "settings": {
+        "appearance_weight": 4,
+        "mask_weight": 0.35,
+        "disagreement": 4,
+        "reweight_visibility": false
+      },
+      "pilot_aj": 70.47832639135206
+    },
+    {
+      "settings": {
+        "appearance_weight": 4,
+        "mask_weight": 0.6,
+        "disagreement": 4,
+        "reweight_visibility": false
+      },
+      "pilot_aj": 70.47246892954333
+    },
+    {
+      "settings": {
+        "appearance_weight": 8,
+        "mask_weight": 0.6,
+        "disagreement": 8,
+        "reweight_visibility": true
+      },
+      "pilot_aj": 70.46800513191018
+    },
+    {
+      "settings": {
+        "appearance_weight": 4,
+        "mask_weight": 0.6,
+        "disagreement": 4,
+        "reweight_visibility": true
+      },
+      "pilot_aj": 70.46732066689594
+    },
+    {
+      "settings": {
+        "appearance_weight": 4,
+        "mask_weight": 0.35,
+        "disagreement": 4,
+        "reweight_visibility": true
+      },
+      "pilot_aj": 70.45956142943237
+    },
+    {
+      "settings": {
+        "appearance_weight": 4,
+        "mask_weight": 0,
+        "disagreement": 8,
+        "reweight_visibility": true
+      },
+      "pilot_aj": 70.45727396138415
+    },
+    {
+      "settings": {
+        "appearance_weight": 4,
+        "mask_weight": 0.35,
+        "disagreement": 2,
+        "reweight_visibility": false
+      },
+      "pilot_aj": 70.45192030179683
+    },
+    {
+      "settings": {
+        "appearance_weight": 4,
+        "mask_weight": 0,
+        "disagreement": 2,
+        "reweight_visibility": false
+      },
+      "pilot_aj": 70.45058307936844
+    },
+    {
+      "settings": {
+        "appearance_weight": 4,
+        "mask_weight": 0.15,
+        "disagreement": 2,
+        "reweight_visibility": false
+      },
+      "pilot_aj": 70.45058307936844
+    },
+    {
+      "settings": {
+        "appearance_weight": 4,
+        "mask_weight": 0.6,
+        "disagreement": 2,
+        "reweight_visibility": true
+      },
+      "pilot_aj": 70.44700207153721
+    },
+    {
+      "settings": {
+        "appearance_weight": 4,
+        "mask_weight": 0.6,
+        "disagreement": 2,
+        "reweight_visibility": false
+      },
+      "pilot_aj": 70.44605989789427
+    },
+    {
+      "settings": {
+        "appearance_weight": 4,
+        "mask_weight": 0.35,
+        "disagreement": 2,
+        "reweight_visibility": true
+      },
+      "pilot_aj": 70.4392472046407
+    },
+    {
+      "settings": {
+        "appearance_weight": 8,
+        "mask_weight": 0.35,
+        "disagreement": 8,
+        "reweight_visibility": true
+      },
+      "pilot_aj": 70.43329874169383
+    },
+    {
+      "settings": {
+        "appearance_weight": 0,
+        "mask_weight": 0.6,
+        "disagreement": 2,
+        "reweight_visibility": false
+      },
+      "pilot_aj": 70.42535303398722
+    },
+    {
+      "settings": {
+        "appearance_weight": 0,
+        "mask_weight": 0.6,
+        "disagreement": 4,
+        "reweight_visibility": false
+      },
+      "pilot_aj": 70.424017156853
+    },
+    {
+      "settings": {
+        "appearance_weight": 0,
+        "mask_weight": 0,
+        "disagreement": 4,
+        "reweight_visibility": false
+      },
+      "pilot_aj": 70.41885352532948
+    },
+    {
+      "settings": {
+        "appearance_weight": 0,
+        "mask_weight": 0.35,
+        "disagreement": 2,
+        "reweight_visibility": false
+      },
+      "pilot_aj": 70.41760233870757
+    },
+    {
+      "settings": {
+        "appearance_weight": 0,
+        "mask_weight": 0.15,
+        "disagreement": 2,
+        "reweight_visibility": false
+      },
+      "pilot_aj": 70.41755933348617
+    },
+    {
+      "settings": {
+        "appearance_weight": 0,
+        "mask_weight": 0.15,
+        "disagreement": 4,
+        "reweight_visibility": false
+      },
+      "pilot_aj": 70.41755933348617
+    },
+    {
+      "settings": {
+        "appearance_weight": 0,
+        "mask_weight": 0.15,
+        "disagreement": 8,
+        "reweight_visibility": false
+      },
+      "pilot_aj": 70.41755933348617
+    },
+    {
+      "settings": {
+        "appearance_weight": 0,
+        "mask_weight": 0.6,
+        "disagreement": 8,
+        "reweight_visibility": false
+      },
+      "pilot_aj": 70.41755933348617
+    },
+    {
+      "settings": {
+        "appearance_weight": 0,
+        "mask_weight": 0.35,
+        "disagreement": 4,
+        "reweight_visibility": false
+      },
+      "pilot_aj": 70.41626646157336
+    },
+    {
+      "settings": {
+        "appearance_weight": 0,
+        "mask_weight": 0.35,
+        "disagreement": 8,
+        "reweight_visibility": false
+      },
+      "pilot_aj": 70.41626646157336
+    },
+    {
+      "settings": {
+        "appearance_weight": 8,
+        "mask_weight": 0.15,
+        "disagreement": 8,
+        "reweight_visibility": true
+      },
+      "pilot_aj": 70.40779492989213
+    },
+    {
+      "settings": {
+        "appearance_weight": 4,
+        "mask_weight": 0.15,
+        "disagreement": 4,
+        "reweight_visibility": true
+      },
+      "pilot_aj": 70.40386266159871
+    },
+    {
+      "settings": {
+        "appearance_weight": 4,
+        "mask_weight": 0.15,
+        "disagreement": 2,
+        "reweight_visibility": true
+      },
+      "pilot_aj": 70.38224058101518
+    },
+    {
+      "settings": {
+        "appearance_weight": 8,
+        "mask_weight": 0,
+        "disagreement": 8,
+        "reweight_visibility": true
+      },
+      "pilot_aj": 70.36306867115898
+    },
+    {
+      "settings": {
+        "appearance_weight": 8,
+        "mask_weight": 0,
+        "disagreement": 4,
+        "reweight_visibility": false
+      },
+      "pilot_aj": 70.35573580543269
+    },
+    {
+      "settings": {
+        "appearance_weight": 8,
+        "mask_weight": 0.15,
+        "disagreement": 4,
+        "reweight_visibility": false
+      },
+      "pilot_aj": 70.34987029510815
+    },
+    {
+      "settings": {
+        "appearance_weight": 8,
+        "mask_weight": 0.35,
+        "disagreement": 4,
+        "reweight_visibility": false
+      },
+      "pilot_aj": 70.34987029510815
+    },
+    {
+      "settings": {
+        "appearance_weight": 8,
+        "mask_weight": 0.6,
+        "disagreement": 4,
+        "reweight_visibility": false
+      },
+      "pilot_aj": 70.34987029510815
+    },
+    {
+      "settings": {
+        "appearance_weight": 4,
+        "mask_weight": 0,
+        "disagreement": 4,
+        "reweight_visibility": true
+      },
+      "pilot_aj": 70.34524938868658
+    },
+    {
+      "settings": {
+        "appearance_weight": 4,
+        "mask_weight": 0,
+        "disagreement": 2,
+        "reweight_visibility": true
+      },
+      "pilot_aj": 70.32364662921465
+    },
+    {
+      "settings": {
+        "appearance_weight": 8,
+        "mask_weight": 0,
+        "disagreement": 2,
+        "reweight_visibility": false
+      },
+      "pilot_aj": 70.2954948210105
+    },
+    {
+      "settings": {
+        "appearance_weight": 8,
+        "mask_weight": 0.15,
+        "disagreement": 2,
+        "reweight_visibility": false
+      },
+      "pilot_aj": 70.28963362228214
+    },
+    {
+      "settings": {
+        "appearance_weight": 8,
+        "mask_weight": 0.35,
+        "disagreement": 2,
+        "reweight_visibility": false
+      },
+      "pilot_aj": 70.28945296805547
+    },
+    {
+      "settings": {
+        "appearance_weight": 8,
+        "mask_weight": 0.6,
+        "disagreement": 2,
+        "reweight_visibility": false
+      },
+      "pilot_aj": 70.28945296805547
+    },
+    {
+      "settings": {
+        "appearance_weight": 8,
+        "mask_weight": 0.6,
+        "disagreement": 4,
+        "reweight_visibility": true
+      },
+      "pilot_aj": 70.2051369461784
+    },
+    {
+      "settings": {
+        "appearance_weight": 8,
+        "mask_weight": 0.35,
+        "disagreement": 4,
+        "reweight_visibility": true
+      },
+      "pilot_aj": 70.17045246293259
+    },
+    {
+      "settings": {
+        "appearance_weight": 8,
+        "mask_weight": 0.6,
+        "disagreement": 2,
+        "reweight_visibility": true
+      },
+      "pilot_aj": 70.1567935073823
+    },
+    {
+      "settings": {
+        "appearance_weight": 8,
+        "mask_weight": 0.15,
+        "disagreement": 4,
+        "reweight_visibility": true
+      },
+      "pilot_aj": 70.14497163217376
+    },
+    {
+      "settings": {
+        "appearance_weight": 8,
+        "mask_weight": 0.35,
+        "disagreement": 2,
+        "reweight_visibility": true
+      },
+      "pilot_aj": 70.12210112330935
+    },
+    {
+      "settings": {
+        "appearance_weight": 8,
+        "mask_weight": 0,
+        "disagreement": 4,
+        "reweight_visibility": true
+      },
+      "pilot_aj": 70.10613445507305
+    },
+    {
+      "settings": {
+        "appearance_weight": 8,
+        "mask_weight": 0.15,
+        "disagreement": 2,
+        "reweight_visibility": true
+      },
+      "pilot_aj": 70.09678027319599
+    },
+    {
+      "settings": {
+        "appearance_weight": 8,
+        "mask_weight": 0,
+        "disagreement": 2,
+        "reweight_visibility": true
+      },
+      "pilot_aj": 70.05787944494341
+    }
+  ]
+}

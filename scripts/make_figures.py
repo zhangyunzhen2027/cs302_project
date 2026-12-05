@@ -115,8 +115,8 @@ def metric_curve(report, method, prefix):
 
 def tolerance_curves(report, output, csv_dir):
     base = "cotracker3_online"
-    final = "trajectory_consensus"
-    labels = {base: "CoTracker3", final: "Three-tracker consensus"}
+    final = "dino_and_sam"
+    labels = {base: "CoTracker3", final: "Consensus with image evidence"}
     fig, axes = plt.subplots(2, 2, figsize=(12, 7.5), layout="constrained",
                              gridspec_kw={"height_ratios": [2.2, 1]})
     fig.suptitle("Performance across pixel tolerances", fontsize=23, weight="bold", x=.03, ha="left")
@@ -151,7 +151,7 @@ def tolerance_curves(report, output, csv_dir):
 
 def paired_chart(report, output, csv_dir):
     base = {row["clip"]: row["aj"] * 100 for row in report["cotracker3_online"]["clips"]}
-    final = {row["clip"]: row["aj"] * 100 for row in report["trajectory_consensus"]["clips"]}
+    final = {row["clip"]: row["aj"] * 100 for row in report["dino_and_sam"]["clips"]}
     pairs = sorted([(name, base[name], final[name], final[name] - base[name]) for name in base], key=lambda item: item[3])
     delta = np.array([row[3] for row in pairs])
     positions = np.arange(1, len(pairs) + 1)
@@ -170,8 +170,31 @@ def paired_chart(report, output, csv_dir):
     ax.grid(axis="y", color=LIGHT, lw=.7)
     style_axis(ax)
     save(fig, output, "paired-aj")
-    write_csv(csv_dir / "paired-aj.csv", ("rank", "clip", "cotracker3_aj_pct", "consensus_aj_pct", "aj_delta_points"),
+    write_csv(csv_dir / "paired-aj.csv", ("rank", "clip", "cotracker3_aj_pct", "image_consensus_aj_pct", "aj_delta_points"),
               [(rank, *row) for rank, row in zip(positions, pairs)])
+
+
+def confidence_chart(report, output, csv_dir):
+    methods = (("Spatial only", "spatial_only"), ("+ DINOv2", "dino_only"),
+               ("+ SAM", "sam_only"), ("+ DINOv2 and SAM", "dino_and_sam"))
+    positions = np.arange(len(methods))[::-1]
+    colors = [GRAY, BLUE, BLUE, TEAL]
+    fig, axes = plt.subplots(1, 2, figsize=(11, 3.4), layout="constrained")
+    fig.suptitle("Image evidence improves confidence weighting", x=.02, ha="left", fontsize=19, fontweight="bold")
+    for axis, key, title in zip(axes, ("aj", "oa"), ("Average Jaccard", "Visibility accuracy")):
+        baseline = report["spatial_only"]["mean"][key]
+        gain = np.array([report[method]["mean"][key] - baseline for _, method in methods])
+        axis.barh(positions, gain, color=colors, height=.47)
+        axis.axvline(0, color=GRAY, linewidth=1)
+        axis.set_yticks(positions, [name for name, _ in methods])
+        axis.set(xlim=(-.025, .25), xlabel="Change vs. spatial consensus (points)", title=title)
+        axis.grid(axis="x", color=LIGHT)
+        for y, change in zip(positions, gain):
+            axis.text(change + .008, y, f"{change:+.3f}", va="center", fontsize=10)
+        style_axis(axis)
+    save(fig, output, "confidence-evidence")
+    write_csv(csv_dir / "confidence-evidence.csv", ("method", "aj_pct", "oa_pct"),
+              [(name, report[key]["mean"]["aj"], report[key]["mean"]["oa"]) for name, key in methods])
 
 
 def diagnostics_chart(data, output):
@@ -203,13 +226,15 @@ def main():
         "axes.labelcolor": NAVY, "xtick.color": GRAY, "ytick.color": NAVY,
         "svg.fonttype": "none", "svg.hashsalt": "cs302-point-recovery",
     })
-    report = read(args.results / "consensus-check.json")
-    pipeline(args.output, "consensus-pipeline", "Three-tracker spatial consensus",
-             "CoTracker3, RoboTracker and RoboTracker-Warp", (
-                 ("Track the query", "Run all three trackers\nfrom the same point."),
-                 ("Measure support", "Weight nearby tracks\nby confidence."),
-                 ("Pick a location", "Take the candidate\nwith most support."),
-                 ("Refine the point", "Average neighboring\npredictions."),
+    image_report = read(args.results / "appearance-consensus-check.json")
+    report = read(args.results / "consensus-check.json") | image_report
+    pipeline(args.output, "consensus-pipeline", "Confidence-weighted tracker consensus",
+             "Three tracker predictions checked against DINOv2 features and SAM object regions", (
+                 ("Track the query", "Run three trackers\nfrom the same point."),
+                 ("Check agreement", "Find frames where\ntracks diverge."),
+                 ("Check image cues", "Compare appearance\nand object regions."),
+                 ("Reweight tracks", "Use image evidence\nand track confidence."),
+                 ("Fuse positions", "Pick and average\nnearby predictions."),
              ))
     pipeline(args.output, "algorithm", "Point recovery and position refinement",
              "Offline recovery with frozen CoTracker3, SAM 2.1 and DINOv2", (
@@ -220,6 +245,7 @@ def main():
                  ("Refine positions", "Combine nearby online\nand offline tracks."),
              ))
     ablation_chart(args.results, args.output, args.csv)
+    confidence_chart(image_report, args.output, args.csv)
     tolerance_curves(report, args.output, args.csv)
     paired_chart(report, args.output, args.csv)
     diagnostics_chart(read(args.results / "candidate-diagnostics.json"), args.output)
