@@ -70,14 +70,14 @@ def pipeline(output):
     fig, ax = plt.subplots(figsize=(13, 2.75))
     ax.set(xlim=(0, 13), ylim=(.47, 3.15))
     ax.axis("off")
-    ax.text(.12, 2.96, "Recovering a lost point", fontsize=25, weight="bold", color=NAVY)
+    ax.text(.12, 2.96, "Point recovery and position refinement", fontsize=25, weight="bold", color=NAVY)
     ax.text(.12, 2.59, "Offline recovery with frozen CoTracker3, SAM 2.1 and DINOv2", color=GRAY, fontsize=12)
     steps = (
         ("Track the point", "CoTracker3 starts at\nthe labeled query."),
-        ("Limit the search", "SAM propagates an\nobject mask."),
-        ("Propose anchors", "DINOv2 finds up to\nfour candidates."),
+        ("Find candidates", "SAM guides DINOv2\nsearch for anchors."),
         ("Rank backward", "Reverse tracks check\ntrusted references."),
         ("Verify recovery", "Confirm agreement\nin later frames."),
+        ("Refine positions", "Combine nearby online\nand offline tracks."),
     )
     for i, (title, description) in enumerate(steps):
         x = .12 + 2.62 * i
@@ -120,9 +120,9 @@ def metric_curve(report, method, prefix):
 
 
 def tolerance_curves(report, output, csv_dir):
-    base = "cotracker3_threshold_075"
-    final = "sam_dino_verified"
-    labels = {base: "CoTracker3", final: "CoTracker3 + recovery"}
+    base = "cotracker3"
+    final = "recovery_and_position_refinement"
+    labels = {base: "CoTracker3", final: "Recovery + position refinement"}
     fig, axes = plt.subplots(2, 2, figsize=(12, 7.5), layout="constrained",
                              gridspec_kw={"height_ratios": [2.2, 1]})
     fig.suptitle("Performance across pixel tolerances", fontsize=23, weight="bold", x=.03, ha="left")
@@ -156,8 +156,8 @@ def tolerance_curves(report, output, csv_dir):
 
 
 def paired_chart(report, output, csv_dir):
-    base = {row["clip"]: row["aj"] * 100 for row in report["cotracker3_threshold_075"]["clips"]}
-    final = {row["clip"]: row["aj"] * 100 for row in report["sam_dino_verified"]["clips"]}
+    base = {row["clip"]: row["aj"] * 100 for row in report["cotracker3"]["clips"]}
+    final = {row["clip"]: row["aj"] * 100 for row in report["recovery_and_position_refinement"]["clips"]}
     pairs = sorted([(name, base[name], final[name], final[name] - base[name]) for name in base], key=lambda item: item[3])
     delta = np.array([row[3] for row in pairs])
     positions = np.arange(1, len(pairs) + 1)
@@ -171,12 +171,12 @@ def paired_chart(report, output, csv_dir):
     subtitle = (f"Mean {delta.mean():+.3f} points   •   {positive.sum()} improved   "
                 f"•   {tied.sum()} tied   •   {negative.sum()} declined")
     ax.text(0, 1.005, subtitle, transform=ax.transAxes, color=GRAY, fontsize=10)
-    ax.set(xlabel="Video rank by AJ change", ylabel="Verified recovery minus CoTracker3 (points)")
+    ax.set(xlabel="Video rank by AJ change", ylabel="Combined method minus CoTracker3 (points)")
     ax.set_xticks(positions)
     ax.grid(axis="y", color=LIGHT, lw=.7)
     style_axis(ax)
     save(fig, output, "paired-aj")
-    write_csv(csv_dir / "paired-aj.csv", ("rank", "clip", "cotracker3_075_aj_pct", "verified_aj_pct", "aj_delta_points"),
+    write_csv(csv_dir / "paired-aj.csv", ("rank", "clip", "cotracker3_aj_pct", "combined_aj_pct", "aj_delta_points"),
               [(rank, *row) for rank, row in zip(positions, pairs)])
 
 
@@ -209,7 +209,7 @@ def main():
         "axes.labelcolor": NAVY, "xtick.color": GRAY, "ytick.color": NAVY,
         "svg.fonttype": "none", "svg.hashsalt": "cs302-point-recovery",
     })
-    report = read(args.results / "verified-recovery-check.json")
+    report = read(args.results / "refined-recovery-check.json")
     pipeline(args.output)
     ablation_chart(args.results, args.output, args.csv)
     tolerance_curves(report, args.output, args.csv)

@@ -2,13 +2,13 @@
 
 **CS302 course project · Xintong Zhang and Yunzhen Zhang**
 
-Given a video and a query pixel, our offline tracker recovers its position after gaps in a CoTracker3 trajectory. SAM 2.1 restricts DINOv2's candidate search. CoTracker3 tracks each candidate backward to verify its identity, then uses agreement on later frames to decide whether to mark a recovered point visible.
+Given a video and a query pixel, our offline tracker recovers its position after gaps in a CoTracker3 trajectory. SAM 2.1 restricts DINOv2's candidate search. CoTracker3 tracks each candidate backward to verify its identity, then uses agreement on later frames to confirm recovery. A second CoTracker3 pass refines visible positions where its trajectory agrees with the original track.
 
-On the same 20 RoboTrack-Bench videos, the recovery method scores **64.840 AJ**, compared with **64.801** for CoTracker3 and **41.476** for PIPs.
+On the same 20 RoboTrack-Bench videos, the combined method scores **64.063 AJ**, compared with **63.536** for CoTracker3 and **41.476** for PIPs.
 
 [Results and presentation figures](#results-and-presentation-figures) · [CPU replay](#quick-cpu-replay) · [GPU reproduction](#full-gpu-reproduction-from-video) · [Training and calibration](#training-and-calibration) · [Data and attribution](data/README.md)
 
-![Five-step algorithm from detecting a lost point to later-frame verification](figures/algorithm.png)
+![Point tracking, recovery and position refinement](figures/algorithm.png)
 
 ## Results and presentation figures
 
@@ -19,10 +19,10 @@ All methods use the same 20 RoboTrack-Bench videos, query points and evaluation 
 | Method | AJ ↑ | δ avg ↑ | OA ↑ | Reappearance δ avg ↑ |
 | --- | ---: | ---: | ---: | ---: |
 | PIPs | 41.476 | 61.831 | 74.373 | 38.571 |
-| CoTracker3 | 64.801 | 77.737 | 89.476 | 59.286 |
-| **CoTracker3 + verified recovery** | **64.840** | 77.754 | 89.511 | 59.762 |
+| CoTracker3 | 63.536 | 77.737 | 89.011 | 59.286 |
+| **CoTracker3 + recovery and position refinement** | **64.063** | 78.236 | 89.040 | 60.476 |
 
-Recovery adds **0.039 AJ points** and **0.476 reappearance δ avg points**. Four videos improve in AJ, 13 tie and three decline. [PIPs scores by video](results/pips-check.json) · [CoTracker3 and recovery scores by video](results/verified-recovery-check.json) · [Recovery ablations](docs/experiments.md#recovery-ablations)
+The combined method adds **0.527 AJ points** and **1.190 reappearance δ avg points** over CoTracker3. AJ improves on 16 videos and declines on four. The method runs an additional offline CoTracker3 pass. [PIPs scores by video](results/pips-check.json) · [CoTracker3 and combined-method scores by video](results/refined-recovery-check.json) · [Recovery ablations](docs/experiments.md#recovery-ablations)
 
 ### Metric curves
 
@@ -40,7 +40,7 @@ SAM supplied usable regions for 2,098 of 3,232 sampled point-frames. Those regio
 
 | Figure | PNG for slides | Editable SVG | Underlying values |
 | --- | --- | --- | --- |
-| Algorithm overview | [PNG](figures/algorithm.png) | [SVG](figures/algorithm.svg) | [Implementation](cs302_multi_recovery.py) |
+| Algorithm overview | [PNG](figures/algorithm.png) | [SVG](figures/algorithm.svg) | [Implementation](cs302_refined_recovery.py) |
 | Pixel-tolerance curves | [PNG](figures/tolerance-curves.png) | [SVG](figures/tolerance-curves.svg) | [CSV](data/plot-data/tolerance-curves.csv) |
 | Per-video AJ changes | [PNG](figures/paired-aj.png) | [SVG](figures/paired-aj.svg) | [CSV](data/plot-data/paired-aj.csv) |
 | Candidate diagnostics | [PNG](figures/candidate-diagnostics.png) | [SVG](figures/candidate-diagnostics.svg) | [JSON](results/candidate-diagnostics.json) |
@@ -53,8 +53,9 @@ Regenerate the figures and CSVs with `python scripts/make_figures.py`. The large
 2. **Propose within SAM regions.** Prompt SAM 2.1 with the original query. Match intermediate and final DINOv2 features against the query and up to two confident pre-gap positions. Select up to four separated space-time peaks, with one full-image option available when masks drift or are missing.
 3. **Verify backward and retrack forward.** Reverse CoTracker3 predictions check each candidate against trusted references. A finite-difference update uses two nearby probes to refine the candidate when its reverse check improves. CoTracker3 then propagates the selected point forward. The final variant also uses up to 16 frames from the verified backward path.
 4. **Accept a recovery.** A candidate with nearby SAM support, sufficient confidence and low reverse cost needs at least two confirmations within the next 32 frames. On a confirmation frame, the high-confidence original track and recovered track must agree within two normalized pixels. The accepted proposal supplies coordinates and visibility for a previously missing frame.
+5. **Refine visible positions.** Run the offline CoTracker3 checkpoint on the same query. When both trajectories see the point and agree within four normalized pixels, use 60% of the original position and 40% of the offline position.
 
-The three model checkpoints stay frozen. Proposal generation is in [cs302_multi_recovery.py](cs302_multi_recovery.py) and the final rule is in [cs302_verified_recovery.py](cs302_verified_recovery.py).
+All model checkpoints stay frozen. The code is organized into [candidate generation](cs302_multi_recovery.py), [recovery verification](cs302_verified_recovery.py), and [position refinement](cs302_refined_recovery.py).
 
 ## Environment setup
 
@@ -88,13 +89,13 @@ python -m pip install -e vendor/robotrack
 
 ## Quick CPU replay
 
-The repository includes processed RoboTrack annotations, CoTracker3 trajectories, proposal trajectories and SAM masks for all 33 project clips, plus the PIPs tracks for the 20 evaluation clips. This replay requires the environment above and evaluates the saved numerical predictions without fetching videos or checkpoints.
+The repository includes processed RoboTrack annotations, CoTracker3 trajectories, proposal trajectories and SAM masks for all 33 project clips, plus offline CoTracker3 and PIPs tracks for the 20 evaluation clips. This replay requires the environment above and evaluates the saved numerical predictions without fetching videos or checkpoints.
 
 ```bash
 bash scripts/replay.sh
 ```
 
-The script selects the recovery rule on the 13 pilot clips and evaluates it on the fixed 20-clip list. It writes the calibration and per-video scores to `runs/replay/calibration.json`, `runs/replay/check.json` and `runs/replay/pips.json`. Regenerate the mask and proposal statistics with `python scripts/recovery_diagnostics.py`. [Replay input formats and license notices](data/README.md)
+The script selects the recovery rule on the 13 pilot clips and evaluates it on the fixed 20-clip list. The main comparison is reproduced in `runs/replay/refined-check.json` and `runs/replay/pips.json`. The calibration and earlier recovery-only comparison are written to `runs/replay/calibration.json` and `runs/replay/check.json`. Regenerate the mask and proposal statistics with `python scripts/recovery_diagnostics.py`. [Replay input formats and license notices](data/README.md)
 
 ## Full GPU reproduction from video
 
@@ -115,7 +116,7 @@ hf download facebook/sam2.1-hiera-tiny sam2.1_hiera_tiny.pt \
   --revision de431c4043854a71d8101e17995dfe596bf101a5 --local-dir models/sam2
 ```
 
-The CoTracker3 hub loader retrieves the released `scaled_online.pth` checkpoint on the first run. The SAM wrapper imports the pinned checkout through `--sam-repo` and runs with optional mask postprocessing disabled, so the extra CUDA extension is unnecessary.
+The CoTracker3 hub loader retrieves the released `scaled_online.pth` and `scaled_offline.pth` checkpoints when each is first used. The SAM wrapper imports the pinned checkout through `--sam-repo` and runs with optional mask postprocessing disabled, so the extra CUDA extension is unnecessary.
 
 ### Process videos and generate candidates
 
@@ -145,18 +146,18 @@ The stages cache their results by clip and skip completed items on a rerun. Use 
 ### Calibrate and evaluate
 
 ```bash
-python cs302_selective_recovery.py calibrate --input "$RUN/baseline" \
-  --clips data/splits/recovery-pilot-clips.txt --candidates "$RUN/candidates" \
-  --masks "$RUN/masks" --config "$RUN/selective-calibration.json"
-
 python cs302_verified_recovery.py calibrate --input "$RUN/baseline" \
   --clips data/splits/recovery-pilot-clips.txt --candidates "$RUN/candidates" \
   --masks "$RUN/masks" --config "$RUN/verified-calibration.json"
 
-python cs302_verified_recovery.py score --input "$RUN/baseline" \
+python cs302_refined_recovery.py prepare-offline --input "$RUN/baseline" \
+  --clips data/splits/recovery-check-clips.txt --data-root "$DATA" \
+  --cotracker-repo vendor/co-tracker --cache "$RUN/offline"
+
+python cs302_refined_recovery.py score --input "$RUN/baseline" \
   --clips data/splits/recovery-check-clips.txt --candidates "$RUN/candidates" \
   --masks "$RUN/masks" --config "$RUN/verified-calibration.json" \
-  --selective-config "$RUN/selective-calibration.json" --out "$RUN/check.json"
+  --offline "$RUN/offline" --out "$RUN/refined-check.json"
 ```
 
 ### Reproduce the PIPs baseline

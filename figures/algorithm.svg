@@ -39,7 +39,7 @@ Q 17.748 73.217736 17.748 78.906542
 L 17.748 160.825347
 Q 17.748 166.514153 23.328 166.514153
 z
-" clip-path="url(#p5a752189e1)" style="fill: #14273c"/>
+" clip-path="url(#pa90a6bca79)" style="fill: #14273c"/>
    </g>
    <g id="patch_3">
     <path d="M 169.524 166.514153
@@ -52,7 +52,7 @@ Q 163.944 73.217736 163.944 78.906542
 L 163.944 160.825347
 Q 163.944 166.514153 169.524 166.514153
 z
-" clip-path="url(#p5a752189e1)" style="fill: #14273c"/>
+" clip-path="url(#pa90a6bca79)" style="fill: #14273c"/>
    </g>
    <g id="patch_4">
     <path d="M 315.72 166.514153
@@ -65,7 +65,7 @@ Q 310.14 73.217736 310.14 78.906542
 L 310.14 160.825347
 Q 310.14 166.514153 315.72 166.514153
 z
-" clip-path="url(#p5a752189e1)" style="fill: #14273c"/>
+" clip-path="url(#pa90a6bca79)" style="fill: #14273c"/>
    </g>
    <g id="patch_5">
     <path d="M 461.916 166.514153
@@ -78,7 +78,7 @@ Q 456.336 73.217736 456.336 78.906542
 L 456.336 160.825347
 Q 456.336 166.514153 461.916 166.514153
 z
-" clip-path="url(#p5a752189e1)" style="fill: #14273c"/>
+" clip-path="url(#pa90a6bca79)" style="fill: #14273c"/>
    </g>
    <g id="patch_6">
     <path d="M 608.112 166.514153
@@ -91,89 +91,89 @@ Q 602.532 73.217736 602.532 78.906542
 L 602.532 160.825347
 Q 602.532 166.514153 608.112 166.514153
 z
-" clip-path="url(#p5a752189e1)" style="fill: #087e82"/>
+" clip-path="url(#pa90a6bca79)" style="fill: #087e82"/>
    </g>
    <g id="text_1">
-    <text style="font-weight: 700; font-size: 25px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #14273c" x="21.096" y="33.396094" transform="rotate(-0 21.096 33.396094)">Recovering a lost point</text>
+    <text style="font-weight: 700; font-size: 25px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #14273c" x="21.096" y="33.396094" transform="rotate(-0 21.096 33.396094)">Point recovery and position refinement</text>
    </g>
    <g id="text_2">
-    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #667687" x="21.096" y="54.444676" transform="rotate(-0 21.096 54.444676)">Offline recovery with frozen CoTracker3, SAM 2.1 and DINOv2</text>
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #667687" x="21.096" y="54.444676" transform="rotate(-0 21.096 54.444676)">Offline recovery with frozen CoTracker3, SAM 2.1 and DINOv2</text>
    </g>
    <g id="text_3">
-    <text style="font-weight: 700; font-size: 11.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #ffffff" x="28.35" y="101.661765" transform="rotate(-0 28.35 101.661765)">Track the point</text>
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #ffffff" x="28.35" y="101.661765" transform="rotate(-0 28.35 101.661765)">Track the point</text>
    </g>
    <g id="text_4">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #edf5f7" transform="translate(28.35 125.18886)">CoTracker3 starts at</text>
-    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #edf5f7" transform="translate(28.35 137.298485)">the labeled query.</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #edf5f7" transform="translate(28.35 125.18886)">CoTracker3 starts at</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #edf5f7" transform="translate(28.35 137.298485)">the labeled query.</text>
    </g>
    <g id="patch_7">
     <path d="M 151.996588 119.865944
 Q 155.575938 119.865944 157.366433 119.865944
 " style="fill: none; stroke: #667687; stroke-width: 1.6; stroke-linecap: round"/>
-    <path d="M 153.366433 117.865944
+    <path d="M 152.966433 117.665944
 L 157.366433 119.865944
-L 153.366433 121.865944
+L 152.966433 122.065944
 " style="fill: none; stroke: #667687; stroke-width: 1.6; stroke-linecap: round"/>
    </g>
    <g id="text_5">
-    <text style="font-weight: 700; font-size: 11.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #ffffff" x="174.546" y="101.661765" transform="rotate(-0 174.546 101.661765)">Limit the search</text>
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #ffffff" x="174.546" y="101.661765" transform="rotate(-0 174.546 101.661765)">Find candidates</text>
    </g>
    <g id="text_6">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #edf5f7" transform="translate(174.546 125.18886)">SAM propagates an</text>
-    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #edf5f7" transform="translate(174.546 137.298485)">object mask.</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #edf5f7" transform="translate(174.546 125.18886)">SAM guides DINOv2</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #edf5f7" transform="translate(174.546 137.298485)">search for anchors.</text>
    </g>
    <g id="patch_8">
     <path d="M 298.192588 119.865944
 Q 301.771938 119.865944 303.562433 119.865944
 " style="fill: none; stroke: #667687; stroke-width: 1.6; stroke-linecap: round"/>
-    <path d="M 299.562433 117.865944
+    <path d="M 299.162433 117.665944
 L 303.562433 119.865944
-L 299.562433 121.865944
+L 299.162433 122.065944
 " style="fill: none; stroke: #667687; stroke-width: 1.6; stroke-linecap: round"/>
    </g>
    <g id="text_7">
-    <text style="font-weight: 700; font-size: 11.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #ffffff" x="320.742" y="101.661765" transform="rotate(-0 320.742 101.661765)">Propose anchors</text>
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #ffffff" x="320.742" y="101.661765" transform="rotate(-0 320.742 101.661765)">Rank backward</text>
    </g>
    <g id="text_8">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #edf5f7" transform="translate(320.742 125.18886)">DINOv2 finds up to</text>
-    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #edf5f7" transform="translate(320.742 137.298485)">four candidates.</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #edf5f7" transform="translate(320.742 125.18886)">Reverse tracks check</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #edf5f7" transform="translate(320.742 137.298485)">trusted references.</text>
    </g>
    <g id="patch_9">
     <path d="M 444.388588 119.865944
 Q 447.967938 119.865944 449.758433 119.865944
 " style="fill: none; stroke: #667687; stroke-width: 1.6; stroke-linecap: round"/>
-    <path d="M 445.758433 117.865944
+    <path d="M 445.358433 117.665944
 L 449.758433 119.865944
-L 445.758433 121.865944
+L 445.358433 122.065944
 " style="fill: none; stroke: #667687; stroke-width: 1.6; stroke-linecap: round"/>
    </g>
    <g id="text_9">
-    <text style="font-weight: 700; font-size: 11.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #ffffff" x="466.938" y="101.661765" transform="rotate(-0 466.938 101.661765)">Rank backward</text>
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #ffffff" x="466.938" y="101.661765" transform="rotate(-0 466.938 101.661765)">Verify recovery</text>
    </g>
    <g id="text_10">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #edf5f7" transform="translate(466.938 125.18886)">Reverse tracks check</text>
-    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #edf5f7" transform="translate(466.938 137.298485)">trusted references.</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #edf5f7" transform="translate(466.938 125.18886)">Confirm agreement</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #edf5f7" transform="translate(466.938 137.298485)">in later frames.</text>
    </g>
    <g id="patch_10">
     <path d="M 590.584588 119.865944
 Q 594.163938 119.865944 595.954433 119.865944
 " style="fill: none; stroke: #667687; stroke-width: 1.6; stroke-linecap: round"/>
-    <path d="M 591.954433 117.865944
+    <path d="M 591.554433 117.665944
 L 595.954433 119.865944
-L 591.954433 121.865944
+L 591.554433 122.065944
 " style="fill: none; stroke: #667687; stroke-width: 1.6; stroke-linecap: round"/>
    </g>
    <g id="text_11">
-    <text style="font-weight: 700; font-size: 11.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #ffffff" x="613.134" y="101.661765" transform="rotate(-0 613.134 101.661765)">Verify recovery</text>
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #ffffff" x="613.134" y="101.661765" transform="rotate(-0 613.134 101.661765)">Refine positions</text>
    </g>
    <g id="text_12">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #edf5f7" transform="translate(613.134 125.18886)">Confirm agreement</text>
-    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #edf5f7" transform="translate(613.134 137.298485)">in later frames.</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #edf5f7" transform="translate(613.134 125.18886)">Combine nearby online</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #edf5f7" transform="translate(613.134 137.298485)">and offline tracks.</text>
    </g>
   </g>
  </g>
  <defs>
-  <clipPath id="p5a752189e1">
+  <clipPath id="pa90a6bca79">
    <rect x="14.4" y="22.587362" width="725.4" height="152.46"/>
   </clipPath>
  </defs>

@@ -8,15 +8,16 @@
 | [replay/baseline/](replay/baseline/) | CoTracker3 tracks and confidence, resized annotation arrays, and query frame indices for all 33 project clips |
 | [replay/candidates/](replay/candidates/) | DINOv2 proposal coordinates, reverse-cost information, and CoTracker3 trajectories for the selected candidates |
 | [replay/masks/](replay/masks/) | Sampled SAM 2.1 regions on the DINOv2 patch grid |
+| [replay/offline/](replay/offline/) | CoTracker3 offline tracks and visibility probabilities for the 20 evaluation clips |
 | [replay/pips/](replay/pips/) | PIPs tracks and visibility probabilities for the 20 evaluation clips |
 | [plot-data/](plot-data/) | Editable numeric sources for the presentation plots |
 
-Use `numpy.load(path, allow_pickle=False)` to read the numeric archives. The baseline, candidate and mask folders cover the 33 pilot and evaluation clips. PIPs uses the evaluation list. `T` is the number of retained video frames, `N` the number of valid point tracks, and `E` the number of attempted recovery intervals. Coordinates are stored as floating-point `(x, y)` positions on 384 × 512 images. The evaluator converts distances to 256 × 256 coordinates.
+Use `numpy.load(path, allow_pickle=False)` to read the numeric archives. The baseline, candidate and mask folders cover the 33 pilot and evaluation clips. The offline CoTracker3 and PIPs folders use the evaluation list. `T` is the number of retained video frames, `N` the number of valid point tracks, and `E` the number of attempted recovery intervals. Coordinates are stored as floating-point `(x, y)` positions on 384 × 512 images. The evaluator converts distances to 256 × 256 coordinates.
 
 | Archive | Main fields |
 | --- | --- |
 | Baseline | `base` and `gt` have shape `[T, N, 2]. `vis` and `visible` have shape `[T, N]. `query_frames` has shape `[N] |
-| PIPs | `tracks` has shape `[T, N, 2]` and `visibility_prob` has shape `[T, N]` |
+| Offline CoTracker3 and PIPs | `tracks` has shape `[T, N, 2]` and `visibility_prob` has shape `[T, N]` |
 | Candidate | `events` lists `(point, start, end)`. `*_tracks` has shape `[T, E, 2]. `*_vis` has shape `[T, E]. `*_cycle` and `*_t` are per event |
 | SAM mask | `indices` lists `(frame, point)`. `regions` stores one Boolean 28 × 37 grid per listed pair |
 

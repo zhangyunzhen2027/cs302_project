@@ -49,9 +49,9 @@ def prepare_evidence(clip, candidates, masks):
     return evidence
 
 
-def verified_recovery(clip, evidence, settings):
+def verified_recovery(clip, evidence, settings, *, baseline_threshold=CALIBRATED_VISIBILITY):
     tracks = clip["base"].copy()
-    baseline_visible = clip["vis"] >= CALIBRATED_VISIBILITY
+    baseline_visible = clip["vis"] >= baseline_threshold
     visible = baseline_visible.copy()
     if evidence is None:
         return tracks, visible

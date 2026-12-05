@@ -19,3 +19,6 @@ common=(
 
 "$python_bin" -m scripts.score_pips --input data/replay/baseline --predictions data/replay/pips \
   --clips data/splits/recovery-check-clips.txt --out "$output/pips.json"
+
+"$python_bin" cs302_refined_recovery.py score "${common[@]}" --clips data/splits/recovery-check-clips.txt \
+  --offline data/replay/offline --out "$output/refined-check.json"

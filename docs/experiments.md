@@ -24,9 +24,9 @@ Earlier variants use their recorded visibility policies. [Single-candidate repor
 
 [Editable SVG](../figures/aj-ablation.svg) · [Chart data](../data/plot-data/aj-ablation.csv)
 
-### Matched-threshold variants
+### Earlier recovery-only comparison
 
-On this split, CoTracker3 scored 63.536 AJ at the earlier project cutoff of 0.60 and 64.801 AJ at the calibrated cutoff of 0.75. The two CoTracker3 rows in the main comparison use the calibrated cutoff, selected on the eight-video simulation validation split. Candidate search triggers after at least three consecutive frames below 0.60. PIPs uses the evaluator default and is rescored from its cached predictions with the same query points and annotation arrays as the recovery run. [Threshold comparison data](../data/plot-data/aj-ablation.csv)
+On this split, CoTracker3 scored 63.536 AJ at the earlier project cutoff of 0.60 and 64.801 AJ at the calibrated cutoff of 0.75. The main comparison uses the original RoboTrack evaluator cutoff for CoTracker3, PIPs and both CoTracker3 passes in the combined method. The earlier recovery-only experiments below used the calibrated cutoff selected on the eight-video simulation validation split. Candidate search triggers after at least three consecutive frames below 0.60. PIPs uses the evaluator default and is rescored from its cached predictions with the same query points and annotation arrays as the recovery run. [Threshold comparison data](../data/plot-data/aj-ablation.csv)
 
 | Method | AJ ↑ | δ avg ↑ | OA ↑ | Reappearance δ avg ↑ |
 | --- | ---: | ---: | ---: | ---: |
@@ -34,7 +34,18 @@ On this split, CoTracker3 scored 63.536 AJ at the earlier project cutoff of 0.60
 | Recovery with the later-frame confirmation removed, threshold 0.75 | 64.747 | 77.809 | 89.392 | 60.000 |
 | **Final verified recovery, threshold 0.75** | **64.840** | 77.754 | 89.511 | 59.762 |
 
-Later-frame confirmation adds 0.093 AJ points relative to the same recovery pipeline without that check. The final rule adds 88 visible predictions. Of these, 49 are visible in the annotations and 48 fall within four normalized pixels of the annotated target. [Full evaluation report](../results/verified-recovery-check.json)
+In this earlier comparison, later-frame confirmation adds 0.093 AJ points relative to the same recovery pipeline without that check. The final rule adds 88 visible predictions. Of these, 49 are visible in the annotations and 48 fall within four normalized pixels of the annotated target. [Full evaluation report](../results/verified-recovery-check.json)
+
+### Position refinement on the final 20-video split
+
+| Method | AJ |
+| --- | ---: |
+| CoTracker3 | 63.536 |
+| Verified recovery only | 63.571 |
+| Position refinement only | 64.029 |
+| Recovery and position refinement | **64.063** |
+
+The position weights and four-pixel agreement radius come from the pilot experiments. Candidate acceptance retains its previously calibrated evidence checks. The main comparison uses the same visibility rule for the original CoTracker3 output in both rows. [Reproducible per-video scores](../results/refined-recovery-check.json)
 
 ## Baselines and learned position fusion
 
