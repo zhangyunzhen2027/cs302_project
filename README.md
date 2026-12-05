@@ -20,31 +20,9 @@ All rows use the same 20 RoboTrack-Bench videos. AJ measures position and visibi
 | --- | ---: | ---: | ---: | ---: |
 | CoTracker3, original threshold 0.60 | 63.536 | 77.737 | 89.011 | 59.286 |
 | CoTracker3, threshold 0.75 | 64.801 | 77.737 | 89.476 | 59.286 |
-| Previous selective recovery, threshold 0.75 | 64.787 | 77.814 | 89.451 | 59.762 |
-| Recovery with the later-frame confirmation removed, threshold 0.75 | 64.747 | 77.809 | 89.392 | 60.000 |
 | **Final verified recovery, threshold 0.75** | **64.840** | 77.754 | 89.511 | 59.762 |
 
-At the matched threshold, 4 clips improve, 13 tie and 3 decline. The final rule adds 88 visible predictions. Of those, 49 are visible in the annotations and 48 fall within four pixels of the annotated target. The 0.75 threshold accounts for most of the total AJ gain. Later-frame confirmation improves AJ by 0.093 points relative to the same recovery pipeline with that check removed. [Final per-video scores](results/verified-recovery-check.json)
-
-### Recovery ablations
-
-| Variant on the 20 clips | AJ ↑ |
-| --- | ---: |
-| DINOv2 single-candidate re-tracking with reverse refinement | 61.882 |
-| Single-candidate re-tracking with SAM visibility confirmation | 62.817 |
-| SAM confirmation plus a veto for uncertain baseline predictions | 63.006 |
-| Full-image multi-candidate search with reverse ranking | 61.148 |
-| SAM-constrained multi-candidate search with reverse ranking | 61.173 |
-| SAM-constrained search and backward fill | 60.630 |
-| SAM-constrained search and single-candidate fallback | 61.101 |
-| SAM-constrained search with pilot-calibrated acceptance | 63.025 |
-| Previous SAM recovery acceptance at threshold 0.75 | 64.256 |
-| Selective recovery at threshold 0.75 | 64.787 |
-| Verified recovery at threshold 0.75 | **64.840** |
-
-Earlier variants use their recorded visibility policies. The final comparison above includes a controlled ablation at the fixed threshold. [Single-candidate report](results/recovery-check.json) · [SAM visibility report](results/sam-recovery-check.json) · [Multi-candidate report](results/multi-recovery-check.json) · [Selective recovery report](results/selective-recovery-check.json)
-
-![AJ ablation chart on the 20 evaluation videos](figures/aj-ablation.png)
+With the threshold fixed at 0.75, recovery adds **0.039 AJ points** and **0.476 reappearance δ avg points**. Four videos improve in AJ, 13 tie and three decline. The threshold change accounts for most of the total AJ gain. [Per-video results](results/verified-recovery-check.json) · [Recovery ablations](docs/experiments.md#recovery-ablations)
 
 ### Metric curves
 
@@ -63,7 +41,6 @@ SAM supplied usable regions for 2,098 of 3,232 sampled point-frames. Those regio
 | Figure | PNG for slides | Editable SVG | Underlying values |
 | --- | --- | --- | --- |
 | Algorithm overview | [PNG](figures/algorithm.png) | [SVG](figures/algorithm.svg) | [Implementation](cs302_multi_recovery.py) |
-| AJ ablations | [PNG](figures/aj-ablation.png) | [SVG](figures/aj-ablation.svg) | [CSV](data/plot-data/aj-ablation.csv) |
 | Pixel-tolerance curves | [PNG](figures/tolerance-curves.png) | [SVG](figures/tolerance-curves.svg) | [CSV](data/plot-data/tolerance-curves.csv) |
 | Per-video AJ changes | [PNG](figures/paired-aj.png) | [SVG](figures/paired-aj.svg) | [CSV](data/plot-data/paired-aj.csv) |
 | Candidate diagnostics | [PNG](figures/candidate-diagnostics.png) | [SVG](figures/candidate-diagnostics.svg) | [JSON](results/candidate-diagnostics.json) |

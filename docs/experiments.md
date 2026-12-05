@@ -1,6 +1,38 @@
-# Earlier comparisons and training
+# Experiment appendix
 
-The [main README](../README.md) reports the final offline recovery method on 20 videos. The public-video comparisons below use 265 RoboTrack-Bench clips and the same official metric definitions.
+Recovery ablations use the same 20 videos as the [main comparison](../README.md#final-comparison). The earlier public-video comparisons use 265 RoboTrack-Bench clips and the same official metric definitions.
+
+## Recovery ablations
+
+| Variant on the 20 clips | AJ ↑ |
+| --- | ---: |
+| DINOv2 single-candidate re-tracking with reverse refinement | 61.882 |
+| Single-candidate re-tracking with SAM visibility confirmation | 62.817 |
+| SAM confirmation plus a veto for uncertain baseline predictions | 63.006 |
+| Full-image multi-candidate search with reverse ranking | 61.148 |
+| SAM-constrained multi-candidate search with reverse ranking | 61.173 |
+| SAM-constrained search and backward fill | 60.630 |
+| SAM-constrained search and single-candidate fallback | 61.101 |
+| SAM-constrained search with pilot-calibrated acceptance | 63.025 |
+| Previous SAM recovery acceptance at threshold 0.75 | 64.256 |
+| Selective recovery at threshold 0.75 | 64.787 |
+| Verified recovery at threshold 0.75 | **64.840** |
+
+Earlier variants use their recorded visibility policies. [Single-candidate report](../results/recovery-check.json) · [SAM visibility report](../results/sam-recovery-check.json) · [Multi-candidate report](../results/multi-recovery-check.json) · [Selective recovery report](../results/selective-recovery-check.json)
+
+![AJ ablation chart on the 20 evaluation videos](../figures/aj-ablation.png)
+
+[Editable SVG](../figures/aj-ablation.svg) · [Chart data](../data/plot-data/aj-ablation.csv)
+
+### Matched-threshold variants
+
+| Method | AJ ↑ | δ avg ↑ | OA ↑ | Reappearance δ avg ↑ |
+| --- | ---: | ---: | ---: | ---: |
+| Previous selective recovery, threshold 0.75 | 64.787 | 77.814 | 89.451 | 59.762 |
+| Recovery with the later-frame confirmation removed, threshold 0.75 | 64.747 | 77.809 | 89.392 | 60.000 |
+| **Final verified recovery, threshold 0.75** | **64.840** | 77.754 | 89.511 | 59.762 |
+
+Later-frame confirmation adds 0.093 AJ points relative to the same recovery pipeline without that check. The final rule adds 88 visible predictions. Of these, 49 are visible in the annotations and 48 fall within four normalized pixels of the annotated target. [Full evaluation report](../results/verified-recovery-check.json)
 
 ## Baselines and learned position fusion
 
